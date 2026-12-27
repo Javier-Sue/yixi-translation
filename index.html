@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="《大学英语实用翻译》第四版英译汉热身练习。逐题练习，提交后对照教材译文与翻译重点。">
+  <title>译习 · 英译汉热身</title>
+  <style>
+@charset "UTF-8";
+:root {
+  color-scheme: light;
+  --canvas: #f6f7f2;
+  --paper: #fff;
+  --ink: #1c3028;
+  --muted: #54685d;
+  --green: #174936;
+  --deep: #123b2d;
+  --mint: #e4eee5;
+  --lime: #dfedb3;
+  --line: #dce4db;
+  --accent: #a0bb61;
+  --radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+[hidden] { display: none !important; }
+p, h1, h2, h3, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.35; }
+button, textarea { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button, textarea { touch-action: manipulation; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #366e53; outline-offset: 3px; }
+.wrap {
+  width: min(100%, 1112px);
+  padding-inline: 26px;
+  margin-inline: auto;
+}
+.topbar { background: var(--canvas); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 83px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; gap: 13px; align-items: center; min-width: 0; }
+.brand-mark {
+  flex-shrink: 0; width: 45px; height: 45px; display: grid; place-items: center;
+  border-radius: 13px 13px 13px 4px; background: var(--green); color: var(--lime);
+  font-family: "Songti SC", SimSun, serif; font-size: 28px; line-height: 1; font-weight: 700;
+}
+.brand h1 { font-size: 1.15rem; letter-spacing: .045em; }
+.brand-caption { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
+.button {
+  min-height: 44px; padding: 9px 16px; border: 1px solid transparent;
+  border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; line-height: 1.35; font-weight: 650; white-space: nowrap;
+}
+.outline { background: #fff; border-color: #cad8cd; color: var(--green); }
+.outline:disabled { color: #78877e; background: #f4f6f2; cursor: default; }
+.primary { color: #fff; background: var(--green); }
+.primary:disabled { opacity: .6; cursor: default; }
+@media (hover: hover) {
+  .outline:not(:disabled):hover { background: #edf4eb; }
+  .primary:not(:disabled):hover { background: var(--deep); }
+}
+.grid-icon { width: 15px; height: 15px; background: conic-gradient(from 90deg, transparent 25%, currentColor 0 50%, transparent 0 75%, currentColor 0); background-size: 7px 7px; }
+.layout { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 25px; align-items: start; padding-block: 30px max(25px, env(safe-area-inset-bottom)); }
+.side-card { position: sticky; top: 20px; padding: 17px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+.side-card h2 { font-size: 1rem; margin: 0 8px 13px; }
+#unit-list { display: grid; gap: 5px; }
+.side-unit {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start;
+  width: 100%; text-align: left; background: none; border: 0; color: var(--ink);
+  padding: 10px 8px; border-radius: 11px; line-height: 1.4;
+}
+.side-unit:hover { background: var(--canvas); }
+.side-unit[aria-current=true] { background: var(--mint); color: var(--green); }
+.side-unit strong { display: block; font-size: .95rem; }
+.side-unit small { display: block; color: var(--muted); margin-top: 3px; font-size: .83rem; }
+.unit-num {
+  display: grid; place-items: center; width: 27px; height: 27px; font-size: .82rem;
+  font-weight: 700; color: var(--green); border: 1px solid #ccdacf; border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.side-unit[aria-current=true] .unit-num { background: var(--green); color: var(--lime); border-color: var(--green); }
+.overall { padding: 15px 8px 5px; margin-top: 12px; border-top: 1px solid var(--line); }
+.overall-title { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; color: var(--muted); }
+progress { appearance: none; width: 100%; height: 6px; border: 0; background: var(--mint); border-radius: 10px; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--mint); }
+progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
+progress::-moz-progress-bar { background: var(--green); }
+.work { display: grid; gap: 15px; min-width: 0; }
+.question {
+  background: linear-gradient(124deg, #174936, #123a2b 67%, #0e3327); color: #fff;
+  border-radius: var(--radius); padding: clamp(20px, 4vw, 34px);
+  box-shadow: 0 12px 30px -24px #133a2b;
+}
+.question-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.unit-tag {
+  display: inline-flex; padding: 5px 11px; border-radius: 5px;
+  background: var(--lime); color: #253812; font-size: .87rem; font-weight: 750;
+  letter-spacing: .04em;
+}
+.position { color: #e4eee5; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.question-heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 13px; row-gap: 5px; margin: 17px 0; }
+.question-heading h2 {
+  font-family: "Songti SC", SimSun, serif; font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.3rem); letter-spacing: .035em;
+}
+.question-heading p { color: #d9e8dc; font-size: .88rem; }
+.source { padding: 18px 20px 21px; border-radius: 13px; background: #fbfcf6; color: #172c22; }
+.source-label {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 4px 10px; color: var(--green); font-weight: 700; font-size: .87rem;
+}
+.source-label span { color: var(--muted); font-weight: 450; font-size: .8rem; }
+#english {
+  font: 1.39rem/1.52 Georgia, "Times New Roman", serif; overflow-wrap: anywhere;
+  margin-top: 9px;
+}
+.unit-progress { display: flex; gap: 4px; margin-top: 17px; }
+.segment { height: 3px; flex: 1; border-radius: 3px; background: #487461; }
+.segment.done { background: #9db99c; }
+.segment.current { background: var(--lime); height: 4px; }
+.answer-card, .review {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
+}
+.answer-card { padding: 20px 24px; }
+.answer-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.answer-heading label { font-weight: 750; font-size: 1.12rem; }
+.mic { font-size: .9rem; background: #f1f6ed; padding-inline: 12px; }
+.mic[aria-pressed=true] { color: #90381b; background: #fff0e5; border-color: #e6c0ad; }
+.mic-icon { position: relative; display: block; width: 15px; height: 17px; background: linear-gradient(currentColor,currentColor) bottom center / 2px 5px no-repeat; }
+.mic-icon::before { content: ""; position: absolute; top: 0; left: 5px; width: 5px; height: 10px; border-radius: 4px; background: currentColor; }
+.mic-icon::after { content: ""; position: absolute; left: 2px; top: 4px; width: 11px; height: 10px; border: 1.5px solid currentColor; border-top: 0; border-radius: 0 0 8px 8px; }
+textarea {
+  display: block; width: 100%; border-radius: 11px; border: 1px solid #c9d7ca;
+  padding: 12px 13px; color: var(--ink); background: #fcfdf9;
+  min-height: 118px; resize: vertical; line-height: 1.62; font-size: 1rem;
+}
+textarea::placeholder { color: #65796b; opacity: 1; }
+textarea[aria-invalid=true] { border-color: #a9432a; }
+.input-info { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 6px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+#answer-length { flex: none; font-variant-numeric: tabular-nums; }
+.error { color: #902d1b; font-size: .9rem; margin-top: 8px; }
+.answer-actions { display: flex; gap: 9px; margin-top: 14px; }
+.answer-actions .primary { flex: 1; min-height: 48px; }
+.review { overflow: hidden; scroll-margin-top: 12px; }
+.review-header { background: var(--mint); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; }
+.review-header h2 { font-size: 1.19rem; }
+.review-header p { color: var(--muted); margin-top: 4px; font-size: .9rem; }
+.score { color: var(--green); white-space: nowrap; }
+.score strong { font: 700 2.8rem/.95 Georgia, serif; }
+.score span { color: var(--muted); font-size: .85rem; }
+.review-body { padding: 22px 24px; display: grid; gap: 20px; }
+.review h3 { font-size: 1rem; margin-bottom: 8px; }
+.warnings { padding: 10px 12px; background: #fff5e7; color: #68451f; border-radius: 9px; font-size: .9rem; line-height: 1.6; }
+.pills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pills li { font-size: .9rem; padding: 4px 9px; background: #f1eee3; border-radius: 5px; color: #554731; }
+.reference { padding: 16px; border-radius: 12px; background: #f0f5ee; border-left: 3px solid #85a57f; }
+.reference p { font-size: 1.04rem; line-height: 1.78; }
+.notes dl { display: grid; gap: 11px; }
+.notes dt { font-weight: 650; line-height: 1.5; color: var(--green); }
+.notes dd { margin-top: 3px; line-height: 1.62; }
+.notes dl > div { padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+.subtext, .grading-note { font-size: .86rem; line-height: 1.55; color: var(--muted); }
+.subtext { margin-bottom: 9px; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pager-progress, .storage-message { font-size: .85rem; color: var(--muted); }
+.storage-message { text-align: center; padding-bottom: 3px; }
+dialog {
+  position: fixed; inset: 0; margin: auto; width: min(520px, calc(100% - 30px)); max-height: calc(100% - 38px);
+  overflow: auto; padding: 19px; border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink); background: var(--paper); box-shadow: 0 20px 65px #112e2440;
+}
+dialog::backdrop { background: #0d291f99; }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialog-top h2 { font-size: 1.22rem; }
+.small { min-height: 44px; font-size: .88rem; }
+.picker-units { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-block: 15px; }
+.picker-units button { padding-inline: 4px; font-size: .88rem; }
+.picker-units [aria-pressed=true] { background: var(--green); color: #fff; }
+.picker-summary { font-size: .88rem; color: var(--muted); margin-bottom: 9px; line-height: 1.5; }
+.picker-questions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.pick-question { padding-inline: 3px; font-variant-numeric: tabular-nums; }
+.pick-question.done { background: #eaf2e3; }
+.pick-question[aria-current=true] { color: #fff; background: var(--green); }
+.script-notice { text-align: center; margin: 16px; }
+@media (max-width: 780px) {
+  .layout { display: block; padding-block-start: 15px; }
+  .sidebar { display: none; }
+  .wrap { padding-inline: max(15px, env(safe-area-inset-left)) max(15px, env(safe-area-inset-right)); }
+  .header-inner { min-height: 68px; }
+  .brand-mark { width: 40px; height: 40px; font-size: 25px; }
+  .brand { gap: 9px; }
+  .work { gap: 12px; }
+  .question { padding: 17px; border-radius: 17px; }
+  .question-heading { margin: 13px 0; }
+  .source { padding: 13px 14px 15px; }
+  #english { font-size: 1.27rem; }
+  .unit-progress { margin-top: 13px; }
+  .answer-card { padding: 14px 15px 15px; border-radius: 17px; }
+  .review-header, .review-body { padding: 16px; }
+}
+@media (max-width: 360px) {
+  .wrap { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+  .question { padding: 14px; }
+  .browse { padding-inline: 10px; }
+  .question-heading h2 { font-size: 1.6rem; }
+  .brand-caption { font-size: .75rem; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">译</span>
+        <div><h1>英译汉热身</h1><span class="brand-caption">《大学英语实用翻译》第四版</span></div>
+      </div>
+      <button class="button outline browse" id="open-picker" type="button" aria-haspopup="dialog"><span class="grid-icon" aria-hidden="true"></span>选题</button>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside class="sidebar" aria-label="练习目录">
+      <section class="side-card">
+        <h2 id="desktop-heading">单元目录</h2>
+        <nav id="unit-list" aria-labelledby="desktop-heading"></nav>
+        <div class="overall">
+          <div class="overall-title"><span>总进度</span><span id="overall-count"></span></div>
+          <progress id="overall-progress" aria-label="总进度"></progress>
+        </div>
+      </section>
+    </aside>
+    <div class="work">
+      <section class="question" aria-labelledby="topic" id="question">
+        <div class="question-top">
+          <span class="unit-tag" id="unit-tag"></span>
+          <span class="position" id="position"></span>
+        </div>
+        <div class="question-heading">
+          <h2 id="topic" tabindex="-1"></h2>
+          <p id="skill"></p>
+        </div>
+        <div class="source">
+          <div class="source-label">英文原文 <span id="source-meta"></span></div>
+          <p lang="en" id="english"></p>
+        </div>
+        <div class="unit-progress" id="unit-progress" aria-label="本单元答题进度"></div>
+      </section>
+
+      <form id="answer-form" class="answer-card" novalidate>
+        <div class="answer-heading">
+          <label for="answer">我的译文</label>
+          <button class="button outline mic" id="mic" type="button" aria-pressed="false"><span class="mic-icon" aria-hidden="true"></span><span id="mic-label">语音输入</span></button>
+        </div>
+        <textarea id="answer" name="answer" lang="zh-CN" rows="4" maxlength="3000" placeholder="在这里输入中文翻译…" aria-describedby="voice-status" spellcheck="false"></textarea>
+        <div class="input-info">
+          <p id="voice-status" aria-live="polite"></p>
+          <span id="answer-length"></span>
+        </div>
+        <p id="answer-error" class="error" role="alert" hidden></p>
+        <div class="answer-actions">
+          <button class="button primary" id="submit" type="submit">提交译文</button>
+          <button class="button outline" id="retry" type="button" hidden>再练一次</button>
+        </div>
+      </form>
+
+      <section class="review" id="review" aria-labelledby="review-title" hidden>
+        <header class="review-header">
+          <div>
+            <h2 id="review-title" tabindex="-1">本题反馈</h2>
+            <p id="score-summary"></p>
+          </div>
+          <div class="score"><strong id="score"></strong><span> / 100</span></div>
+        </header>
+        <div class="review-body">
+          <div id="warnings" class="warnings" hidden></div>
+          <div id="coverage" class="coverage" hidden>
+            <h3>建议核对的内容</h3>
+            <ul id="misses" class="pills"></ul>
+          </div>
+          <div class="reference">
+            <h3>书中参考译文</h3>
+            <p id="reference"></p>
+          </div>
+          <div class="notes">
+            <h3 id="notes-title">教材翻译重点</h3>
+            <p id="notes-caption" class="subtext" hidden></p>
+            <dl id="notes"></dl>
+          </div>
+          <p class="grading-note">分数依据本题的关键信息和常见同义表达估算。遇到未收录的译法，请结合教材译文核对。</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="随机练习">
+        <button class="button outline" type="button" id="prev">上一题</button>
+        <span class="pager-progress" id="mobile-overall"></span>
+        <button class="button outline" type="button" id="next">随机下一题</button>
+      </nav>
+      <p class="storage-message" id="storage-message">草稿和答题进度保存在当前浏览器</p>
+    </div>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="dialog-top">
+      <h2 id="picker-title">选择题目</h2>
+      <button class="button outline small" id="close-picker" type="button" autofocus>关闭</button>
+    </div>
+    <div id="picker-units" class="picker-units" aria-label="选择单元"></div>
+    <p id="picker-summary" class="picker-summary"></p>
+    <div id="picker-questions" class="picker-questions"></div>
+  </dialog>
+  <noscript><p class="script-notice">请启用浏览器的 JavaScript 后重新打开网页。</p></noscript>
+  <script>
+'use strict';
+const units=[
+  ['第一单元','翻译原则','忠实通顺','达尔文的自述',2008,'3 3 4 4 4 4 5 5 5 5 5 5–6 6 6 6 6'],
+  ['第二单元','分清主从','理顺关系','移民美洲',2015,'17 17–18 18 18 18 18 18 18–19 19 19 19 19 19 19–20 20 20 20 20'],
+  ['第三单元','选词用字','三个依据','心理健康',2016,'31 31 31 31–32 32 32 32 32 32 33 33 33 33 33'],
+  ['第四单元','直译意译','传神达意','欧洲电视业',2005,'43 43 43 44 44 44 44 44 44–45 45 45 45 45 45–46 46 46'],
+  ['第五单元','词类转换','流畅自然','人类学与文化',2003,'57 57 57–58 58 58 58 58–59 59 59 59–60 60 60 60 60']
+].map(([name,a,b,theme,year,pages],i)=>({id:i+1,name,a,b,theme,year,pages:pages.split(' '),list:[]}));
+const questions=[];
+function clean(s) {
+  return s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+}
+function bank(id,raw){
+ const u=units[id-1];
+ raw.trim().split(/\r?\n\r?\n/).forEach((row,i)=>{
+   const [en,zh,notes,keys]=row.split(/\r?\n/);
+   const q={en,zh,unit:u,n:i+1,id:id+'-'+(i+1),index:questions.length,page:u.pages[i],
+     notes:notes.split('|').map(x=>x.split('｜')),supplement:id===4&&(i===11||i===12),
+     groups:keys.split(' ').map(key=>key.split('/').map(clean).filter(Boolean))};
+   u.list.push(q);questions.push(q);
+ });
+}
+const checks={
+ '1-1':[/不谦|毫不谦|傲慢|骄傲|自大|自夸|炫耀|自负|不屑|毫无谦|并未谈|没有谈|从未谈|没提到|不曾提|没有提|并非.{0,4}谦/,'with extraordinary modesty 指态度极其谦逊，达尔文确实谈到了自己的智力。'],
+ '1-2':[/表达.{0,4}(毫无困难|很容易|非常轻松)|从未.{0,4}困难/,'much difficulty 指表达起来很困难。'],
+ '1-3':[/他(承认|自称|坚信|确信|觉得自己和)/,'disclaimed 表示否认。'],
+ '1-4':[/无限|不受限|没有限|必能成功|一定.{0,4}成功/,'注意 very limited 和 never could have succeeded 的否定含义。'],
+ '1-5':[/十分清晰|记性很好|记忆力很强|记忆力非常好/,'注意 hazy 和 poor 表示记忆模糊、记性很差。'],
+ '1-6':[/他(欣然|完全|也|却)?(接受了|同意了|赞同了)|他认为.{0,5}很有根据/,'did not accept 表示他不认可这项指责。'],
+ '1-7':[/未能说服|无法说服|没有说服|指责是正确/,'他的论证已经使许多人信服。'],
+ '1-8':[/没有推理能力.{0,6}(也能|也可以|照样能|也会写)/,'without 与 no one 连用，说明推理能力是必要条件。'],
+ '1-9':[/远远超过|远超|胜过了/,'not … in any higher degree 否定了自己有过人之处。'],
+ '1-10':[/不如一般|不如常人|逊色于/,'superior to 表示优于。'],
+ '1-11':[/没有.{0,4}变化|未曾改变|毫无变化/,'had changed 指已经发生变化。'],
+ '1-12':[/厌恶|讨厌|痛苦/,'pleasure 和 delight 都表示愉悦。'],
+ '1-13':[/津津有味|很有趣|十分有趣|很喜欢/,'intolerably dull 指枯燥难忍。'],
+ '1-14':[/依然热爱|越来越喜欢|总是给我带来快乐/,'注意 almost lost 和 instead of 的语义。'],
+ '1-15':[/毫无兴趣|完全失去|比以前更|胜过以往/,'他仍有兴趣，但乐趣不如从前。'],
+ '1-16':[/有益|改善智力|促进智力/,'injurious to 表示有损。'],
+ '2-1':[/从(北)?美(洲|国)?.{0,6}(到|向|往|至|至了|入)欧/,'移民的方向是从欧洲到美洲。'],
+ '2-4':[/欧洲.{0,5}(是|成为|成了).{0,5}美[洲国].{0,3}缩影|不可能|并非/,'美洲是欧洲的缩影，注意两者的关系。'],
+ '2-7':[/突然|迅速|剧烈|立即|一开始就.{0,4}(明显|看得见)/,'gradual 和 scarcely visible 表明变化缓慢，起初不明显。'],
+ '2-9':[/探索.{0,6}(之前|以前)|不到(一百|100)年/,'移民横渡发生在探索之后，间隔一百多年。'],
+ '2-10':[/衰落|萧条/,'thriving 形容殖民地兴盛。'],
+ '2-12':[/食物充足|食物丰盛|大量的食物/,'barely enough 表示仅够维生。'],
+ '2-13':[/婴.{0,6}(大多|多数|都能|全都|全部).{0,3}(存活|幸存|活下|生还)/,'rarely survived 表示极少存活。'],
+ '2-14':[/风平浪静.{0,4}(加快|加速|有利)/,'calm 在此会使航行耽搁。'],
+ '2-15':[/12英里|十二英里/,'12 里格约合 36 英里。'],
+ '2-17':[/向北|往北|由南到北/,'down to Georgia 是由北向南。'],
+ '2-18':[/缺乏燃料|木材短缺|燃料不足/,'abundant 指充足。'],
+ '3-1':[/必须学习|一定要学|并非.{0,4}与生俱来|不是.{0,4}与生俱来/,'注意 birthright 与 don’t have to learn 的关系。'],
+ '3-2':[/就会离开|终将离开|就会消失|增强免疫/,'注意 weakened 和 never leaves us。'],
+ '3-4':[/永远消失|无法恢复|不能恢复|永久失去/,'temporarily 指暂时，后文强调可以恢复。'],
+ '3-7':[/有条件的爱|有条件地爱/,'unconditional 指不附加条件。'],
+ '3-11':[/很不普通|非常特别|极不寻常/,'ordinary 指普通平常。'],
+ '4-1':[/很容易|轻而易举|十分容易|很简单|毫不费力|并不困难/,'not easy 强调谈论这件事有难度。'],
+ '4-8':[/毫无竞争|利润微薄|最小的/,'留意 biggest、rich 和 hotly-contested。'],
+ '4-9':[/不到(一半|50|百分之五十)|少于(一半|50|百分之五十)|盈利|盈余/,'no less than 表示至少，took a loss 表示亏损。'],
+ '4-11':[/轻而易举|很容易|非常简单/,'no easy task 表示绝非易事。'],
+ '4-12':[/增加|加深|扩大|加大|增强|更加依赖|加强依赖|提高依赖/,'reducing 表示减少对北美市场的依赖。'],
+ '4-16':[/忽视|不尊重|抹杀|抹去/,'nonetheless 表示尽管如此仍尊重各国特点。'],
+ '5-1':[/从不思考|从未考虑|不关心|从来不想/,'think 和 wonder 表达肯定含义。'],
+ '5-2':[/毫无|缺乏|没有|不善|不具|容易满足|并不|从不|不富|很少|并非/,'三个特征均为肯定，insatiable 表示难以满足。'],
+ '5-3':[/没有能力|无法改变|不能改变/,'have the ability to 表示具备这种能力。'],
+ '5-5':[/拉丁语|拉丁文/,'Greek 在这里指希腊语。'],
+ '5-7':[/毫不相关|毫无关系|没有关系/,'particularly close 表示关系十分密切。'],
+ '5-13':[/天生的行为|先天的行为|与生俱来的/,'learned 表示后天习得。'],
+ '5-14':[/不是抽象|并非抽象|不可能|无法进行/,'概念本身是抽象的，却使具体研究成为可能。']
+};
+function grade(q,str){
+ const ref=clean(q.zh),s=clean(str),han=(s.match(/[\u3400-\u9fff]/g)||[]).length;
+ const missing=[],covered=[];
+ const rules=checks[q.id];
+ const same=s===ref||q.id==='1-16'&&[ref.replace('快乐',''),ref.replace('幸福','')].includes(s);
+ for(const g of q.groups){
+   const hit=g.filter(t=>s.includes(t)).sort((a,b)=>b.length-a.length)[0];
+   if(hit||same)covered.push(hit||g[0]);
+   else missing.push(g.slice().sort((a,b)=>Number(ref.includes(b))-Number(ref.includes(a))||Number(b.length>1)-Number(a.length>1))[0]);
+ }
+ const warnings=[];
+ let score=0;
+ if(same)score=100;
+ else if(han&&covered.length){
+   const recall=covered.length/q.groups.length;
+   const ratio=s.length/ref.length;
+   const lengthFit=Math.min(1,ratio/.69,1.44/ratio);
+   const chars=new Set(ref+covered.join('')+'这那在的中和与是而但是个以也了着地对为自他它有可人很把会将到自己我们来能不从一种所使于让其是又都上当被');
+   const echo=[...s].filter(c=>chars.has(c)).length/s.length;
+   const unique=new Set(s).size/s.length;
+   const quality=Math.min(1,echo/.55,unique/.51,(han+Math.min(12,s.length-han))/s.length);
+   score=Math.round(98*recall*(.55+.45*lengthFit)*quality);
+   if(rules&&rules[0].test(s)&&!rules[0].test(ref)){warnings.push(rules[1]);score=Math.round(score*.58);}
+   if(/(.{2,})\1\1|([\u3400-\u9fff])\2\2\2/.test(s)||s.includes(ref+ref)||unique<.4){
+      warnings.push('有明显重复，检查一下听写或粘贴的文字。');score=Math.min(50,Math.round(score*.64));
+   }
+   if(ratio<.52)warnings.push('译文较短，可以再看一遍原文中的修饰语和逻辑关系。');
+   if(ratio>1.75)warnings.push('译文比教材长得多，检查是否有重复或多余的解释。');
+ }
+ if(!covered.length)warnings.push('还没有识别到本题的关键信息。先找出英文主干，试着把它译成一句话。');
+ return {score,covered,missing,warnings};
+}
+
+bank(1, `In his autobiography, Darwin himself speaks of his intellectual power, with extraordinary modesty.
+达尔文在他的自传中极其谦逊地谈到自己的智力状况。
+intellectual power｜这里指“智力”。|extraordinary modesty｜“极其的谦逊”用来描述谈话的态度，译成“极其谦逊地”。|Darwin｜达尔文（Charles Robert Darwin，1809—1882），英国博物学家，进化论的创立者。
+达尔文/达尔温/Darwin 自传/自述/回忆录 很/极/十分/非常/格外/异常/相当/尤为/特别/非凡/分外/出奇/罕见/无比/超乎寻常/惊人/超常 谦逊/谦虚/谦恭/谦卑/谦和/谦让/谦谨/低调/自谦 谈/说/提/写/讲/描/述/论/评价/称 智力/才智/智慧/智商/智识/聪明/智能/才思/聪慧/思维能力/心智
+
+He points out that he always experienced much difficulty in expressing himself clearly and concisely, but he believes that this very difficulty may have had the compensating advantage of forcing him to think long and intently about every sentence, and thus enabling him to detect errors in reasoning and in his own observations.
+他指出，他总是感到很难清晰扼要地表达自己的意思。但他相信，或许正是这种语言表达上的困难使他得以扬长避短，促使他长时间专心地思考要说的每一句话，从而能察觉到在推理过程中、在自己亲眼观察中的某些错误。
+He points out … but he believes …｜两处宾语从句可依次译作“他指出……但他相信……”。|the compensating advantage｜指补偿性的优点，可意译为“扬长避短”，也可在句末另起一句“结果这反而成为他的优点”。|分译法｜advantage 后的修饰语很长。先说好处，再依次交代仔细思考和发现错误。
+指出/说/提到 总是/常/一直/总觉得/总感 难/困难/不易 清/明白 简/扼要/精练/精炼 表达/表述/说/讲 但/却/然而/反而 相信/认为/觉得 可能/或许/也许 扬长避短/好处/长处/优势/优点/弥补/反而/有利 迫/促/使/让/逼 长时间/很久/反复/久久/良久 专心/专注/认真/仔细/用心/集中/深入 思/斟酌/琢磨/推敲 每句/每一句/逐句 觉/发现/找出/识别 推理/推论/逻辑 观察/观测 错/失误/纰漏/谬
+
+He disclaimed the possession of any great quickness of apprehension or wit, such as distinguished Huxley.
+他否认自己像卓越的赫胥黎那样具有敏锐的领悟力和智慧。
+disclaim｜否认与……有关，拒绝承认。|distinguished｜著名的，卓越的。赫胥黎（Huxley，1825—1895）是英国博物学家、教育家。
+否认/不认为/不觉得/没有/并无/不具备/不承认/不像/不及/比不上 赫胥黎/赫胥利/Huxley 敏锐/敏捷/迅速/灵敏/机敏/过人/快 领悟/理解/悟性/领会 智/才思/机灵/聪明
+
+He asserted, also, that his power to follow a long and purely abstract train of thought was very limited, for which reason he felt certain that he never could have succeeded with mathematics.
+他还坚称，自己的能力十分有限，难以进行长时间的纯抽象思维。由于这一原因，他认定自己在数学方面根本不可能有什么作为。
+He asserted that … he felt certain that …｜两个宾语从句构成主干，译为“他坚称……他认定……”。|follow a … train of thought｜前半句拆开译，补出“难以”，说清能力有限的表现。|succeeded with mathematics｜结合数学这一领域，把“成功”译为“在数学方面有所作为”。
+坚称/声称/坚持/断言/还说/认为/表示 长时间/长久/长期/漫长/冗长/长串/持续 纯/完全 抽象 思维/思考/思路/思绪/推理 有限/很差/难以/不足/很弱 因/所以/故/这让/这使 认定/确信/肯定/相信/笃定/确定 数学 不能/不可能/无法/不会/不曾/无缘/难以/没法 作为/成就/成功/建树/成绩
+
+His memory, too, be described as extensive, but hazy. In one sense it was so poor that he never could remember for more than a few days a single date or a line of poetry.
+他的记忆力也被形容为“广泛但很模糊”。从某种程度上可以说记忆力很差，差得连一个日期或一行诗句也从来记不住几天。
+be described as｜被形容为……。|so poor that …｜如此之差，以至于……。|in one sense｜从某种程度上说。|校读｜照片中印作 be described。按书中译文，可理解为 was described。
+记忆/记性 广/丰富/多 模糊/朦胧/不清/含混/不准/含糊 某种/某一/某个/某方面/一定程度/某些 差/糟/不好/很弱 日期/日子/时间 诗 记不/不能/无法/忘/不过/没法/不超过/从未/不住 几天/数日/几日
+
+On the other hand, he did not accept as well founded the charge made by some of his critics that, while he was a good observer, he had no power of reasoning.
+另一方面，某些人指责他说，尽管他善于观察，但却没有推理能力。而他却不接受这种说法，认为它没有根据。
+he did not accept the charge｜主句说他不接受批评者的指责。正常语序是 accept the charge as well founded，指认为指责有根据而接受。|that … he had no power of reasoning｜同位语从句说明指责的内容。中间的 while 表让步，译成“尽管他善于观察”。
+另一方面/另一个/反过来/同时 批/指责/责难/指控/抨击 尽管/虽然/即使/虽/但/却 善于/擅长/优秀/出色/很会/敏锐/很好/好/强 观察 没有/缺/不具备/不会/不能/毫无/并无/不善 推理/推论/推断 不接受/不认/不同意/不赞/反驳/拒绝/否认/不信/不承认/毫无根据/没有根据 根据/依据/道理/理由/成立/站得住/合理/站不住
+
+This, he thought, could not be true, because the Origin of Species is one long argument from the beginning to the end, and has convinced many able men.
+他认为这样的指责是不符合事实的，因为《物种起源》是一部长篇大论，而他的论述已为很多能人志士所信服。
+Origin of Species｜《物种起源》。|one long argument from the beginning to the end｜从头到尾是一篇论证，书中概括为“一部长篇大论”。|convince｜使相信，使信服。convince sb. of sth. 表示“使某人相信某事”。
+认为/觉得/看来/想/相信 不符合/不可能/不实/不是/不真/站不住/错/无稽/不成立/不对/并非/不属实 因/毕竟/理由 物种起源 长/从头到尾/始终/通篇/整篇/自始至终/全书 论/推理 说服/信服/折服/相信/认可/认同 很多/许多/众多/不少/诸多/大批 能人/能干/才/杰出/有能力/有本事/学者/出色/优秀/贤
+
+No one, he submits, could have written it without possessing some power of reasoning.
+他认为，任何一个没有推理能力的人都是绝不可能写出这样的著作的。
+submit｜此处指“主张、认为、建议”。如 I submit that this should be allowed. 意为“我想，这样做应当得到允许”。|power of reasoning｜推理能力。
+认为/主张/觉得/看来/提出/坚信/说 推理/推断/逻辑 没有/不具/缺乏/不具备/无/要有/必须/具备/一定/需要 不能/不可能/无法/没人/没有人/才/谁能/必须/都得/没有谁/无人/得有 写/著/作
+
+He was willing to assert that “I have a fair share of invention, and of common sense or judgment, such as every fairly successful lawyer or doctor must have, but not, I believe, in any higher degree.”
+他更愿意这样说：“我认为我的创造力、常识和判断力都很平常，与一般成功的律师或医生相差无几，但绝无任何过人之处。”
+语序｜引号中的宾语从句可按原文语序译出。|a fair share of invention｜一般的创造力。|in any higher degree｜达到更高的程度，结合否定可译成“绝无任何过人之处”。
+愿/乐/说/承认/断言 创造/发明/创新/独创 常识/常理 判断 平常/普通/一般/相当/一定/应有/不差/正常/不相上下 成功/有成/成就/出色 律师 医生/医师/大夫 相差无几/一样/具备/都有/具有/相同/拥有/差不多/不相上下/应有 绝无/并不/不比/不更/没有/不过/不高/不超/不可能/谈不上/仅此/不及/并无/不见得/不会/而已
+
+He adds humbly that perhaps he was “superior to the common run of men in noticing things which easily escape attention, and in observing them carefully.”
+他谦恭地补充说，或许自己“在注意容易被忽略的事物并对其加以仔细观察方面比一般人更具优势”。
+superior to｜意为“优于”。可先译两方面的表现，再把比较的结果放在句末。|the common run of men｜run 作名词，表示“趋向”，整个短语指“一般人”。
+谦/自谦 补充/又说/还说/接着说/加了一句 也许/或许/大概/可能/恐怕/也说不定/兴许 一般人/普通人/常人/别人/大多数人/平常人/众人 更/优/强/胜/超过/高明/好 容易/易/常/往往 忽视/忽略/漏/不注意/不被注意/不留意/不显眼/不起眼 仔细/细致/细心/认真/细细/细察/细微/细看 观察/察看/细看/研究/细察
+
+Writing in the last year of his life, he expressed the opinion that in two or three respects his mind had changed during the preceding twenty or thirty years.
+达尔文在生命的最后一年里写下了对自己这样的看法：在先前二三十年里，他的思想有了两三方面的变化。
+the opinion that …｜that 引导同位语从句，可以用冒号引出看法的具体内容。|the preceding twenty or thirty years｜在先前二三十年里。
+最后一年/去世前一年/临终前一年/逝世前一年/生前一年/生命最后/人生最后 写/笔/文中/著述 二三十/二十或三十/二十到三十/20或30/2030/20到30/二十至三十/20至30 两三/二三/两到三/两三个/两或三/二到三/二或三/23/2到3/2或3 思想/心智/思维/想法/观念/心态/思绪/头脑/看法 变/转
+
+Up to the age of thirty or beyond it poetry of many kinds gave him great pleasure. Formerly, too, pictures had given him considerable, and music very great, delight.
+以前，各类诗歌都给他以极大的乐趣，这种状况一直持续到30岁前后。以前绘画也是一桩令他比较高兴的事，音乐更是令他欣喜若狂。
+结构调整与增词｜可补出“这种状况”，把时间范围移到句末。|up to the age of thirty or beyond it｜直到三十岁或三十岁以后。up to 表示“一直到”。|considerable｜相当大或多的，值得考虑的。
+30/三十/而立 各/不同/多种/种种/许多/很多 诗 乐趣/高兴/快乐/愉/欢/享受/快感/开心/喜悦 画/美术/图片/图画 音乐/乐曲 更/尤其/非常/特别/极/无比/十分/欣喜若狂/很大
+
+In 1881, however, he said: “Now for many years I cannot endure to read a line of poetry; I have tried lately to read Shakespeare, and found it so intolerably dull that it nauseated me.”
+但到了1881年，达尔文却说：“多年来，我连一行诗也无法耐着性子读下去了；最近我试图阅读一点儿莎士比亚的作品，但是却发现它太枯燥了，枯燥得简直令人作呕。”
+Shakespeare｜莎士比亚（1564—1616），英国剧作家、诗人。|so intolerably dull that it nauseated me｜“如此枯燥难忍，以至于令我作呕”。用结果突出枯燥的程度。
+1881/一八八一/一千八百八十一 多年/许多年/好几年/很多年/这些年 诗 无法/不能/没法/读不/看不/难以/受不了/不下/不愿 最近/近日/近来/不久前 试/尝/曾/想读 莎士比亚/莎翁/莎士比亞 枯燥/乏味/无趣/无聊/单调/沉闷 呕/恶心/反胃/想吐
+
+I have also almost lost my taste for pictures or music. Music generally sets me thinking too energetically of what I have been at work on, instead of giving me pleasure.
+我对绘画、音乐的爱好也几乎丧失殆尽。音乐通常不是给我带来乐趣，而是促使我拼命思考忙碌不休的工作。
+lose taste for｜丧失对……的兴趣。|think too energetically｜思考得太投入了。|what I have been at work on｜一直忙碌不休的工作。at work 表示“忙于劳动，在工作”。
+几乎/差不多/快要/基本/近乎/将近 失/没/不再/不感/淡/无 画/美术/图片 音乐/乐曲 兴趣/爱好/兴致/喜爱/喜欢/兴味/欣赏 通常/常常/往往/一般/总是/多半 思/想/琢磨 拼命/太/过分/过度/使劲/费力/竭力/过于/不停/过多/用力 工作/研究/忙/手头/做的 不/而非/却/反而/无/并非 快乐/愉/乐趣/享受/欢/高兴
+
+I retain some taste for fine scenery, but it does not cause me the exquisite delight which it formerly did.
+欣赏美景的爱好还保留了一些，但带来的乐趣也大不如从前了。
+retain｜保留，保持。retain an appearance of youth 意为“保有年轻的外貌”，retain one’s presence of mind 意为“镇定自若”。|the exquisite delight｜美妙的乐趣。
+还/仍/依然/保留/尚/依旧/保持 景/风光/山水 一点/一些/些许/有点/几分/一定/少许/一点点/有些 爱好/喜欢/欣赏/兴趣/喜爱/喜好/兴致/留恋/爱看/兴味 不/没/难以/无法/远逊/少了 乐/愉/喜悦/欢/享受/高兴 从前/以前/过去/原来/曾经/以往/昔日/当年/往日/当初
+
+Darwin was convinced that the loss of these tastes was not only a loss of happiness, but might possibly be injurious to the intellect, and more probably to the moral character.
+达尔文深信，失去这些爱好不仅会丧失快乐/幸福，而且还可能会伤及智力，甚至可能会危及道德品质。
+Darwin was convinced that …｜主句译作“达尔文深信……”，后面是宾语从句。|not only … but might … and more probably …｜按“不仅……而且可能……甚至更可能……”的层次递进。
+达尔文/达尔温/Darwin 深信/相信/坚信/确信/笃信/认定/坚决认为 失/丧/没了 兴趣/爱好/喜好/趣味/兴致 不仅/不光/不只/不单/不但/不仅仅 快乐/幸福/乐趣/愉快/欢乐 可能/也许/或许/恐怕 伤/害/损/危/影响/不利 智力/智慧/才智/智识/心智 甚至/更/尤其/还会 品德/道德/品行/德性/品格`);
+
+bank(2, `Within the span of a hundred years, in the seventeenth and early eighteenth centuries, a tide of emigration—one of the great folk wanderings of history—swept from Europe to America.
+17世纪及18世纪初的一百年的跨度中，移民潮从欧洲席卷美洲。这是历史上的一次大规模民众迁移。
+分清主从｜先译 a tide of emigration … swept from Europe to America，再把破折号里的补充说明另译一句。|within the span of｜在……的范围之内。a tide of emigration 指“移民潮”，sweep 指“席卷”。|one of the great folk wanderings of history｜历史上的大规模民众迁移之一。
+17/十七 18/十八 初/早期/开头/前期 百年/百多/100年/一个世纪 移民/迁徙/迁移/移居 欧洲/欧陆 美洲/美国/北美 历史/史上/有史以来 大规模/大迁/最大/大浪/巨大/重大/浩大/空前/大移民/伟大
+
+This movement, driven by powerful and diverse motivation, built a nation out of a wilderness and, by its nature, shaped the character and destiny of an uncharted continent.
+在各种不同动机的强力驱使下，这场运动从荒野中开创出一个国家，并且从本质上塑造了这一未知大陆的特质和命运。
+This movement … built … shaped …｜运动产生两个结果，先建立国家，再塑造大陆的特质和命运。|diverse motivation｜各种动机。out of a wilderness 指“从一片荒野中”。|by its nature｜出于其本性。uncharted continent 指地图上未标明的大陆。
+运动/迁移/移民/迁徙/浪潮 强/有力/巨大 多/不同/各/复杂 动机/驱动/动力/推动/因素/原因 荒/蛮 建/创/造/诞生 国/民族 本质/本性/性质/天性 塑/造就/决定/形成/改变/影响 未知/未被/未标/陌生/未探索/未开发/未曾/新大陆/未绘/无人知晓 大陆/洲 特质/特性/性格/特点/特征/特色/个性/品格 命运/前途/未来
+
+The United States is the product of two principal forces—the immigration of European peoples with their varied ideas, customs, and national characteristics and the impact of a new country which modified these traits.
+有两股主要力量催生了美国的诞生：一是欧洲各国移民及其各种思想、风俗和民族特性；二是这一新国家对改变上述各种特性所产生的影响。
+the product of two principal forces｜调整语序，译为“有两股主要力量催生了美国的诞生”。增添“一是、二是”使层次清楚。|national characteristics｜民族特点。|modify｜修改、修饰、更改。此处指新国家改变了原有特性。
+美国/美利坚 两/二/2 力量/因素/动力/势力/原因 欧洲 移民/移居/迁徙/迁移 思想/想法/观念/理念 风俗/习俗/传统/习惯 民族/国民/国族 特/性格/个性 新国/新的国/新大陆/新环境/新兴 改/变/修正/重塑/影响
+
+Of necessity, colonial America was a projection of Europe.
+殖民时期的美洲必然就成了欧洲的缩影。
+of necessity｜必然地。|projection｜可指投射、规划、投影。此处译为“缩影”。
+殖民 美洲/美国/北美 必然/一定/不可避免/自然/必定/无疑/必不可免/势必/难免/免不了/必将/必是/注定 欧洲/欧陆 缩影/投影/写照/映射/翻版/影子/反映/投射/延伸/再现
+
+Across the Atlantic came successive groups of Englishmen, Frenchmen, Germans, Scots, Irishmen, Dutchmen, Swedes, and many others who attempted to transplant their habits and traditions to the new world.
+成群结队的英国人、法国人、德国人、苏格兰人、爱尔兰人、荷兰人、瑞典人，以及许多其他各国移民，陆续越过大西洋来到美洲，试图将他们的各种各样的习惯和传统移植到新大陆。
+倒装句｜还原主干 groups of … came across the Atlantic，即“成群结队的……人，越过了大西洋”。|transplant｜移植，迁移。habits and traditions 指“习惯和传统”。|the new world｜指美洲新大陆。
+大西洋 陆续/接连/一批/相继/先后/不断/成群/接踵/一群/纷纷/一波 英国/英格兰 法国/法兰西 德国/德意志 苏格兰 爱尔兰 荷兰 瑞典 其他/各国/别的/其他人/等等 试图/想/希望/打算/试着/尝试 习惯/习俗/风俗 传统 移植/迁/带/移到/传到/移入/搬/引入 新大陆/新世界/美洲
+
+But, the force of geographic conditions peculiar to America, the interplay of the varied national groups upon one another, and the sheer difficulty of maintaining old-world ways in a raw, new continent caused significant changes.
+但是，美国特有的地理条件的影响力、不同民族间的相互作用，以及在这片原生状新大陆上维持旧秩序的异常艰难等诸多因素造成了显著的变化。
+三个并列主语｜the force of …、the interplay of … 和 the sheer difficulty of … 共同作 caused 的主语。|peculiar to｜为……所特有。the interplay of 指“……的相互影响或作用”。|the sheer difficulty｜异常困难。a raw, new continent 指原生状的新大陆。
+但/然而/可是/不过 美国/美洲/北美 特有/独特/独有/特殊 地理 不同/各/多/诸 民族/族群/国籍/国家/群体 相互/互相/互动/交互/彼此/交流 新大陆/新天地/新世界/大陆 维持/保持/坚持/保留/延续/沿用/延用/遵循 旧/原/从前/传统/欧洲 难/不易 显著/重大/巨大/明显/极大/深刻/重要/很大/大幅/显而易见 变/改
+
+These changes were gradual and at first scarcely visible.
+这些变化是渐进的，起初几乎看不见。
+gradual｜逐渐的，渐进的。|at first｜起初。|scarcely visible｜几乎看不见。
+变化/改变/变迁/变革/转变 渐/慢/一点点/逐步 起初/最初/一开始/开头/开始时/早期/当初/初期 几乎/很难/难以/不易/很少/微乎其微/不太/基本上/近乎 看/觉察/察觉/发现/注意/显/见/觉/感知
+
+But the result was a new social pattern which, although it resembled European society in many ways, had a character that was distinctly American.
+但结果却形成了一个新的社会模式。虽然它在许多方面很像欧洲社会，但却具有一种明显的美国特性。
+分译法｜将一句话译成两句，先说结果，再交代相似之处和不同之处。|a new social pattern｜一种新的社会模式。|distinctly American｜明显的美国特性。
+新 社会 模式/格局/形态/形式/结构/制度/形貌/样式 虽/尽管/但/却 许多/多方/很多/诸多/不少/各方面/多处 欧洲 像/相似/类似/接近/相同/雷同/相仿/如出一辙 明显/鲜明/显著/独特/突出/分明/浓厚/十足/典型/独有 美国/美式 特/色彩/风格/气质/性格
+
+The first shiploads of immigrants bound for the territory which is now the United States crossed the Atlantic more than a hundred years after the 15th-and 16th-century explorations of North America.
+15世纪和16世纪的探索发现了北美洲，又过了一百多年，第一艘满载移民的航船越过大西洋驶向现在叫做“美国”的这一领域。
+主干与时间｜The first shiploads of immigrants … crossed the Atlantic 是主干。按从远到近的时间顺序，先译探索北美，再译移民横渡。|shipload｜船货，一船的运载量。|bound for｜开往，驶向。
+15/十五 16/十六 世纪 探/发现 北美 百多/百余/超过一百/多于一百/100多/100余/超过100/一个多世纪/百年之后/百年后 第一/首批/最初/首艘 船/航 移民 大西洋 现在/如今/今天/今日/而今/现今/现为/当今 美国/美利坚
+
+In the meantime, thriving Spanish colonies had been established in Mexico, the West Indies, and South America.
+在此期间，蒸蒸日上的西班牙殖民地在墨西哥、西印度群岛和南美洲陆续建立。
+in the meantime｜在此期间，于此际，与此同时。|thriving Spanish colonies｜蒸蒸日上的西班牙殖民地。|the West Indies｜西印度群岛。
+期间/同时/这时/此时/其间/同期/当时/此际/那时/这段时间 繁荣/兴旺/蓬勃/蒸蒸日上/繁盛/兴盛/欣欣向荣/发展/兴起 西班牙 殖民 墨西哥 西印度 南美 建/形成/设立/兴起/出现
+
+These travelers to North America came in small, unmercifully overcrowded craft.
+初期前往北美的移民乘坐的是拥挤不堪的小船。
+these travelers｜联系上文，此处指移民。|unmercifully｜冷酷无情地，在这里强调拥挤程度。|overcrowded｜拥挤不堪的。
+北美 移民/旅客/旅人/旅行者/乘客/人们/这些人/旅者 小/狭 船/舟/艇 挤/超载/人满/塞满 不堪/极/十分/非常/过度/严重/异常/太/难忍/要命/得很/难以/不得了/人满为患/无比
+
+During their six-to-twelve-week voyage, they subsisted on barely enough food allotted to them.
+在六到十二周的航行中，他们全靠分到的勉强能活命的食物得以生存。
+subsist｜生存，维持生活。|barely enough food｜勉强能活命的食物。|allot｜分配，拨给。
+六/6 十二/12 周/星期/礼拜 航/旅途/旅程/船/海上 食物/食品/口粮/粮食/吃的/伙食/饭 分/配/发给/供应 勉强/仅/才够/刚/少得/微薄/有限/少量/很少/不足/维持 活/生存/度日/维生/糊口/果腹/充饥/度过/为生
+
+Many of the ships were lost in storms, many passengers died of disease, and infants rarely survived the journey.
+许多船只在风暴中沉没，很多人死于疾病，婴幼儿很少有幸大难不死。
+lost in storms｜在风暴中迷失，书中结合航行语境译为“在风暴中沉没”。|died of disease｜死于疾病。|rarely survived｜很少存活下来。
+许多/很多/大量/众多/不少/多艘/好多 船 风暴/暴风/风浪/大风/风雨 沉/失/毁/遇难/翻/覆/罹难 病/疾 死/丧生/亡/命/去世 婴/幼儿/小孩/孩子 很少/鲜有/几乎无/几乎没/罕/很难/极少/几乎不/寥寥/少有/大多/难以/没能/无几/少数 活/幸存/生还/挺过/存活/不死/熬/夭折/死/遇难/丧生/生存
+
+Sometimes storms blew the vessels far off their course, and often calm brought unbearably long delay.
+有时候，风暴吹得船只远离航程，而风平浪静往往又会带来长得难以忍受的耽搁。
+blow off the course｜吹得偏离航线。|calm｜风平浪静。|unbearably long delay｜长得难以忍受的耽搁。
+有时/偶尔/时而 风暴/暴风/大风/风浪 船 偏/远离/脱离/吹离/驶离 航程/航线/方向/航道/航向/路线/航路/轨道 风平浪静/无风/平静/没风/没有风/风和日丽/风停 常/往往/总/时常 难忍/难以/忍受/受不了/不堪/难耐 长/久/漫 延/耽/拖/误/停滞
+
+“To the anxious travelers the sight of the American shore brought almost inexpressible relief,” said one recorder of events, “The air at twelve leagues’ distance smelt as sweet as a new-blown garden.”
+“对于急迫上岸的漂洋过海者来说，看见美洲海岸令人如释重负”，在一本移民事件记录册中这样写道：“36英里开外的空气闻起来如花儿初绽的花园般芳香。”
+the anxious travelers｜急迫上岸的移民。|inexpressible relief｜难以形容的解脱。|league｜里格，长度单位，约等于 3 英里。12 里格约合 36 英里。|new-blown｜新开的，刚绽放的。
+急/焦/渴望/不安/担忧/忐忑 移民/旅/乘客/漂洋/航海/人们/渡海 美洲/美国/美大陆/美利坚 海岸/岸边/海边/岸线/陆地/海滨/海滩 释/松/解脱/宽慰/欣慰/安心/放心/舒畅/安慰/舒缓 记/写/载/描述/叙述 36/三十六/12/十二 英里/里格/里革/哩 空气/气息/风 花 香/甜/芬芳
+
+The colonists’ first glimpse of the new land was a sight of dense woods.
+这些移民第一眼看到的是眼前茂密树林的景象。
+first glimpse of｜第一眼看到的。|a sight of dense woods｜茂密树林的景象。
+移民/殖民/拓荒/定居/开拓 第一眼/初见/初次/最先/首先/初到/一眼/第一次/最初/映入/乍 看到/看见/见/景象/眼前/映入/望/景色/目/看 密/茂/浓/郁郁葱葱 林/树木
+
+The virgin forest with its richness and variety of trees was a veritable real treasure-house which extended from Maine all the way down to Georgia.
+（新大陆的）原始森林是名副其实的宝库：林木种类繁多，从缅因州往南，一直绵延到佐治亚州。
+virgin forest｜原始森林。richness and variety of trees 指“林木种类繁多”。|a veritable real treasure-house｜名副其实的宝库。|from Maine all the way down to Georgia｜从缅因州一直往南绵延到佐治亚州。
+原始/原生/天然/处女 林 丰富/繁多/多样/多种/种类/各式/众多/繁茂/多 名副其实/真正/确实/实实在在/名符其实/不折不扣/货真价实/当之无愧/真是/堪称/实在 宝库/宝藏/宝地 缅因/缅恩/Maine 延/伸/一直/直至/直到/一路/直达/南下/横跨 佐治亚/乔治亚/乔治雅/佐治雅/Georgia
+
+Here was abundant fuel and lumber. Here was the raw material of houses and furniture, ships and potash, dyes and naval stores.
+这里盛产燃料和木材。这里有盖房子、做家具、造船用的木材，还有碳酸钾、染料、松香和松节油之类的天然原料。
+增词法｜结合宾语，补出“盖”房子、“做”家具、“造”船。|abundant fuel and lumber｜盛产燃料和木材。the raw material 指“原料”。|potash｜碳酸钾，草碱。dyes 指“染料”，naval stores 指“松香和松节油”。
+丰富/充足/大量/盛产/充沛/富有/富足/多/充裕/富含 燃料/薪柴/柴火 木材/木料/木头 房/屋/住宅/建筑 家具/家俱 船/舰 碳酸钾/草碱/钾碱/钾盐 染 松香/松节油/海军物资/船用/航海用品/海军用品/舰船用品 原料/原材料/材料`);
+
+bank(3, `Mental health is our birthright. We don’t have to learn how to be mentally healthy; it is built into us in the same way that our bodies know how to heal a cut or mend a broken bone.
+心理健康是我们与生俱来的权利。我们不必学习如何保持健康的心理，因为它与生俱来，正如我们的身体知道如何愈合伤口、修复骨折那样。
+birthright｜与生俱来的权利。|build into｜使固定于，使成为组成部分。the same way that our bodies know 引出身体本能的类比。|heal a cut / mend a broken bone｜治愈伤口，修复或愈合骨折。
+心理健康/健康的心理/精神健康/心灵健康/身心健康/心理的健康/精神的健康 天生/生来/与生俱来/天赋/先天/本能/生而/天性 权利/权力/权/本能 不必/不用/无需/不需要/没必要/用不着/无须/不需 学/教 像/如/同/一样 身体/人体/机体 伤/创口 愈/修复/长好/恢复/弥合/修补/治好 骨
+
+It is like immune system of the body, which under stress or through lack of nutrition or exercise can be weakened, but which never leaves us.
+它就像身体免疫系统，在压力下或缺乏营养或锻炼时可能会削弱，但从未离开我们。
+immune system｜免疫系统。|lack of nutrition or exercise｜缺乏营养或锻炼。|be weakened｜被削弱。
+像/如/一样/类似/好比 免疫 压力/紧张/重压/应激 缺/不足/不够/不良/匮乏/不运动/少 营养 锻炼/运动/健身 弱/下降/降低/受损/减退/减损/衰退 但/却/然而/可是 从未/不会/从不/始终/永不/一直/总是/不曾/永远不/没有 离/消失/陪/在/伴/存在/失去
+
+When we don’t understand the value of mental health and we don’t know how to gain access to it, mental health will remain hidden from us.
+要是我们不明白心理健康的价值，不知道如何获得它，心理健康就会一直隐藏不露。
+the value of mental health｜心理健康的价值。|gain access to｜接近，取得使用……的机会。|remain hidden｜保持隐藏状态。
+如果/若/当/要是/时候/时/一旦/假如 心理健康/健康的心理/精神健康/心灵健康/健康心理 不明/不知/不了解/不理解/没/不懂/不清楚/意识不到/认识不到/无法理解/不认识 价值/意义/重要 获/得到/接触/拥有/取得/达到/保持/实现/接近/获取/找到 一直/仍/始终/持续/永远/依旧/总是/继续 隐/看不到/无缘/看不见/远离/发现不了/无法察觉/不见/难以/得不到/遥不可及
+
+Our mental health doesn’t go anywhere; like the sun behind a cloud, it can be temporarily hidden from view, but it is fully capable of being restored in an instant.
+健康的心理其实一直都没离开我们，就像乌云后面的太阳，有时会看不见它，但完全能够在一瞬间复原如初。
+doesn’t go anywhere｜反说正译，表达“一直都没离开”。|temporarily hidden from view｜正说反译，译为“有时会看不见”。|fully capable of｜完全能够。being restored in an instant 意为“一瞬间被恢复”。
+心理健康/健康的心理/精神健康/健康心理/心灵健康 没离开/不会离/不离/一直/从未/没去/哪里也/哪儿也/无处/始终/并未/不曾/不会消失/从不 云 太阳/阳光 暂时/一时/有时/短暂/偶尔 遮/隐/挡/不见/不到/蔽/掩 完全/随时/能够/可以/能在/就能/会在 瞬/立刻/马上/刹那/顷刻/转眼/立即/迅速/很快/一眨眼 恢复/复原/重现/再现/回来/重回/还原/复如初
+
+Mental health is the seed that contains self-esteem—confidence in ourselves and an ability to trust in our common sense.
+心理健康是一颗包含自尊的种子——也是一种自信以及信任自己常识的能力。
+the seed that contains self-esteem｜包含自尊的种子。破折号后进一步解释 self-esteem。|trust in｜信任。|common sense｜常识。
+心理健康/健康的心理/精神健康/心灵健康/健康心理 种子/萌芽/种籽 自尊/自重 自信/信心/相信自己/信任自己 相信/信任/信赖/依靠/信服 常识/常理/判断力/基本判断 能力/本领/能够/能
+
+It allows us to have perspective on our lives—the ability to not take ourselves too seriously, to laugh at ourselves, to see the bigger picture, and to see that things will work out.
+它使我们能透视自己的生活——使我们可以满不在乎（不把自己太当回事）、自嘲自乐、着眼大局（看得更高更远），注意事情会得到解决（问题会迎刃而解）。
+have perspective on our lives｜透视我们的生活。|not take ourselves too seriously｜不把自己太当回事。laugh at ourselves 指“自嘲自乐”。|see the bigger picture｜着眼大局，看得更高更远。|see that things will work out｜看到事情会得到解决。
+生活/人生 透视/看待/审视/看清/视角/看法/看透/眼光/认识/看问题/理解/视野/看得 不把/不过分/不要/不太/不会/不那么/满不在乎/别把/不必/不将/无需/不再 自嘲/自我调侃/自己开玩笑/嘲笑自己/取笑自己/调侃自己/笑自己/拿自己开涮/自我解嘲 大局/全局/整体/更远/更高/全貌/长远/全面/大处/宏观/远见/大方向 解决/好起来/顺利/迎刃而解/好转/办法/变好/如意/转机/会好/顺其自然
+
+Mental health allows us to view others with sympathy if they are having troubles, with kindness if they are in pain, and with unconditional love no matter who they are.
+健康的心理让我们在他人陷入麻烦之际抱以同情，遭受痛苦之时友善相待；无论是谁都能给予无条件的爱。
+view others with sympathy｜以同情的观点看待他人。|having troubles / in pain｜陷入麻烦，遭受痛苦。|unconditional love｜无条件的爱。
+心理健康/健康的心理/精神健康/心灵健康/健康心理 麻烦/困/问题/烦恼/难处 同情/怜悯/共情/体谅/同理 痛/苦 善/温柔/仁慈/关怀/关心/善意/友好/宽厚 不管/无论/不论/任何/所有/每一个/每个/人人 无条件/毫无保留/不求回报/不附加/不带条件/没有条件 爱
+
+Mental health is the source of creativity for solving problems, resolving conflict, making our surroundings more beautiful, managing our home life, or coming up with a creative business idea or invention to make our lives easier.
+心理健康是创造性解决问题、化解冲突的源泉，它使我们的环境更加优美，家居生活有条不紊，有助于提出有创意的经营理念或发明，使我们的生活更便捷。
+the source of creativity for solving problems｜解决问题的创造性源泉。|resolving conflict｜化解冲突。managing our home life 指“管理家庭生活”。|coming up with …｜提出有创意的经营理念或发明。make our lives easier 意为“使我们的生活更便捷”。
+心理健康/健康的心理/精神健康/心灵健康/健康心理 源/来自/提供/带来 创造/创意/创新 问题/难题 冲突/矛盾/纷争/分歧/纠纷 美 环境/周围/周边/身边 家 管/有序/条理/有条/打理/安排/料理/经营/井井 商/经营/生意/创业 发明/创造 便/轻松/简单/容易/省力/舒适
+
+And toward others as well as patience while driving, catching a fish, working on our car, or raising a child.
+当我们驾驶、捕鱼、修车、养育孩子时，也用这种态度对待别人，保持耐心。
+toward others as well as patience｜对待别人也保持耐心。|catching a fish｜捕鱼。|working on our car / raising a child｜维修车辆，养育孩子。
+对/待/与 别人/他人/其他人/旁人/人家/待人/他者/人际 耐心/耐性/忍耐 开车/驾驶/驾车/行车 鱼 修车/修理/维修/保养/修汽/修自己的/修我们/修缮/修补/修小车/修轿车 养/抚/带/照顾/教育/育儿 孩/子女/儿童/儿女/小孩/育儿/宝宝
+
+It allows us to see the beauty that surrounds us each moment in nature, in culture, in the flow of our daily lives.
+健康的心理让我们看到我们周围自然美的每时每刻，这种美蕴藏于文化中，徜徉于我们的日常生活中。
+the beauty that surrounds us each moment in nature｜我们周围自然美的每时每刻。|in the flow of our daily lives｜在我们的日常生活中流淌。
+看/感/发现/欣赏/体会/领略/察觉/体验 美 每时/每刻/时刻/时时/每一刻/每个瞬间/无时无刻/每分/随时/不断/始终/每一瞬/时常 周围/身边/四周/环绕/围绕/身旁/包围/身处 自然 文化 日常/每天/平日/日子/生活/日复一日
+
+Although mental health is the cure-all for living our lives, it is perfecting ordinary as you will see that it has been there to direct you through all your difficult decisions.
+在我们的生活中，尽管健康的心理是包治百病的万灵药，但也极其普通；因为你会发现，它一直都在那里指导你做出所有艰难的决定。
+the cure-all｜万灵药。|perfecting ordinary｜教材给出的意思是“极其普通”。|it has been there｜一直在那里。direct you through all your difficult decisions 指“在你作出所有艰难的决定时给予指导”。|校读｜照片中印作 perfecting ordinary，结合译意可按 perfectly ordinary 理解。
+心理健康/健康的心理/精神健康/心灵健康/健康心理 虽/尽管/即使/纵然/固然 生活/人生 万灵/万应/万能/良药/包治/灵丹/解决一切/解决所有/妙药 普通/平常/寻常/平凡/一般/常见/平淡/平实 一直/始终/总是/从来/一直都 指/引/帮/带领/陪 难/困 决定/决策/抉择/选择
+
+It has been available even in the most mundane of life situations to show you right from wrong, good from bad, friend from foe.
+即使是在最平凡的生活景况中，它也会向你展示如何识别对错、辨别好坏、分清敌友。
+in the most mundane of life situations｜在最平凡的生活景况中。|show you right from wrong｜向你展示如何识别对错。|good from bad, friend from foe｜汉语可分别补出动词“辨别”好坏、“分清”敌友。
+即使/即便/哪怕/甚至/就算/纵然/即是在 平凡/普通/琐碎/平常/寻常/日常/平淡/平实/世俗/平庸/不起眼/一般 生活/日常/日子/情境/情形/场景/处境 分/辨/识别/区/判断/明/知道/认清 对错/是非/对与错/正确/对和错/对或错/对还是错 好坏/善恶/好与坏/好和坏/优劣/善与恶/好还是坏/善和恶 敌/仇 友
+
+Mental health has commonly been called conscience, instinct, wisdom, common sense, or the inner voice, we think of it simply as a healthy and helpful flow of intelligent thought.
+心理健康通常被称为良心、本能、智慧、常识或内心深处的声音（心声），我们仅仅视其为一种健康的、有助于形成睿智的思维流。
+commonly be called conscience｜通常被称为良心。|instinct, wisdom, common sense｜本能、智慧、常识。the inner voice 指内心深处的声音。|simply as｜仅仅作为。a healthy and helpful flow 指一种健康和有帮助的流动，intelligent thought 指睿智的思维。
+心理健康/健康的心理/精神健康/健康心理/心灵健康 通常/常/往往/普遍/一般 良心/良知 本能/直觉 智 常识/常理 心声/内心/心底/心灵/内在 仅/只/简单/不过/单纯 有助/帮助/有益/有用/有利/积极/有好处/有价值 思维/思想/思考/思绪/思路/念头 流/涌/不断
+
+As you will come to see, knowing that mental health is always available and knowing to trust it allow us to slow down to the moment and live life happily.
+你会逐渐发现，要是知道健康的心理无处不在，我们便可以信任它，这就会使我们及时放慢节奏，过上幸福的生活。
+come to see｜逐渐发现。|always available｜总是可以获得。|slow down｜放慢速度，使……慢下来。to the moment 意为“恰好，分秒不差地”。
+发现/明白/意识/看到/理解/了解/懂/认识/看出 心理健康/健康的心理/精神健康/心灵健康/健康心理 总/始终/不断/一直/随时/无处不在/永远/时刻/一直都/唾手可得/时时/无时不在 信/依赖 慢 当下/及时/此刻/这一刻/适时/现在/眼前/每一刻/当时/这一瞬/此时 幸福/快乐/愉/开心/高兴/美满/快活/愉悦/欢乐/乐观 生活/日子/人生/活`);
+
+bank(4, `It is not easy to talk about the role of the mass media in this overwhelmingly significant phase in European history.
+在欧洲这一极为重要的历史阶段谈论大众媒介的作用并非易事。
+overwhelmingly significant phase｜极为重要的历史阶段。|overwhelmingly｜压倒性地，不可抵抗地。这里强调重要的程度。
+欧洲 历史/史上 阶段/时期/时刻/时代/关头/时段 重要/关键/重大/至关/意义深远 大众/公众/群众/公共/大众传播 媒/传播工具 作用/角色/影响/地位/功能 谈/论/讲/说/探/阐述/评 不易/并非易事/不容易/并非容易/很难/难事/困难/绝非易事/不简单/并不轻松/非易事/不太容易/难以/不是件容易/不是一件容易/并非一件易事
+
+History and news become confused, and one’s impressions tend to be a mixture of skepticism and optimism.
+历史事件与新闻报道变得混淆不清，人们对这一阶段的印象往往是一种既疑虑又乐观的混杂的感觉。
+History and news｜可适当增词，译作“历史事件（记载）与新闻报道”。|one’s impressions｜某人的印象，one 也可泛指“人们”。|tend to｜趋向于，往往是。
+历史/史实 新闻/报道 混/不清/难分/模糊/难以区分/分不/交织 印象/感/看法/态度/观感/想法 往往/倾向/经常/通常/常常/容易/多半/一般/趋 疑/质疑/怀疑 乐观
+
+Television is one of the means by which these feelings are created and conveyed—and perhaps never before has it served so much to connect different peoples and nations as in the recent events in Europe.
+电视是引发和传递这些感觉的手段之一——在欧洲近来发生的事件中，它沟通了世界各民族和国家，其作用之大，可谓前所未有。
+语态转换｜these feelings are created and conveyed 可由被动改译为主动，“引发和传递这些感觉”。|serve so much｜派上这么大的用场，译为“作用之大”。
+电视 引发/引起/激起/唤起/产生/创造/形成/制造/激发/引出/塑造 传/表达/散播 感/情绪 手段/方式/渠道/途径/媒介/工具/方法/媒体/之一 欧洲 近/近期/不久/新近 事件/事态/事情/变故 民族/人们/人民/民众/族群 国家/各国/国与国/国之间 沟通/联系/连接/联结/团结/联络/纽带/连结/联合/拉近 前所未有/从未/没有/空前/不曾/未曾/从来没/从来不/前所未见
+
+The Europe that is now forming cannot be anything other than its peoples, their cultures and national identities.
+目前正在形成的欧洲无非就是欧洲各国人民、各国文化和各民族特性。
+cannot be anything other than｜除了……不是别的，意为“无非就是”。|national identities｜各种民族特性。identity 有“同一性、身份、特性”等义。
+欧洲 形成/构建/建设/成形/出现/诞生/建立/构成/成型/组建/塑造/造就/塑成/发展 正/目前/如今/现/当今/今天 无非/不过/只/就是/正是/莫过于/离不开/不外乎/除了/由/别无 人民/各族/人们/民众/居民/国民/人群/欧洲人 文化 特性/特点/认同/身份/特征/特色/特质/个性/属性
+
+With this in mind we can begin to analyze the European television scene.
+心中有了这一点，我们就可以着手分析欧洲的电视发展情况。
+scene｜可指现场、场面、情景。这里结合上下文，将 television scene 译作“电视发展情况”。
+心中/牢记/记住/明白/了解/认识/考虑/鉴于/有了/想到/知道/意识/基于/记在/抱着/带着/清楚/谨记/在此基础/由此/据此 开始/着手/入手/展开/就可以 分析/研究/考察/探讨 欧洲 电视 情况/发展/现状/局面/状况/形势/格局/行业/电视业/情形/面貌/市场/领域/景象/情景
+
+In Europe, as elsewhere multi-media groups have been increasingly successful groups which bring together television, radio, newspapers, magazines and publishing houses that work in relation to one another.
+在欧洲，像在其他地方一样，传媒集团越来越成功。这些集团将相关的电视、广播、报纸、杂志和出版社聚合在一起，相互联系，共同发展。
+定语从句｜长句一分为二，先交代集团越来越成功，再说明它们如何运作。|multi-media groups｜传媒集团。bring together 是“集合、聚合”。|work in relation to one another｜相互联系着工作。
+欧洲 其他/别处/其他地方/别的/各地/世界/其它 媒体/传媒/媒介 集团/组织/公司/企业 越来越/日益/愈来愈/逐渐/愈发/更/不断/日渐 成功/兴盛/壮大/发展/成就/成果 电视 广播/电台 报 期刊/杂志 出版 合/聚/集/联系/协作/一起/联/整合/关联
+
+One Italian example would be the Berlusconi group while abroad Maxwell and Murdoch come to mind.
+意大利的一个典型例子当数贝卢斯科尼集团；而在海外，马上会想到马克斯韦尔和默多克集团。
+Berlusconi｜西尔维奥·贝卢斯科尼，生于米兰，曾任意大利总理。|Maxwell / Murdoch｜马克斯韦尔是英国出版商。鲁珀特·默多克出生于澳大利亚墨尔本。|come to mind｜出现在脑海，想起。
+意大利 例/代表/典型 贝卢斯科尼/贝鲁斯科尼/贝卢斯孔尼/贝尔卢斯科尼/Berlusconi 集团/公司/组织 海外/国外/外国/其他国家/国以外/境外/其他地方 想/浮现/脑海/想到 马克斯韦尔/麦克斯韦/麦克斯威/马克斯威/麦斯威/Maxwell 默多克/梅铎/梅多克/Murdoch
+
+Clearly, only the biggest and most flexible television companies are going to be able to compete in such a rich and hotly-contested market.
+显然，只有最大最灵活的电视公司才将能够参与这场利润如此丰厚、拼抢如此激烈的市场竞争。
+the biggest and most flexible television companies｜最大最灵活的电视公司。|compete in …｜在……中竞争。|a rich and hotly-contested market｜利润丰厚、竞争激烈的市场。
+显然/明显/很清楚/无疑/可见/显而易见/不言而喻 只/唯/仅 最大/规模大/强大/庞大 灵活/机动/应变/变通/弹性/适应 电视 公司/企业/集团 竞争/角逐/较量/争夺/竞逐/比拼 丰厚/丰/富/可观/有利可图/利润/高回报/诱人/肥沃/潜力/庞大/商机 激烈/白热/火爆/剧烈/激战/强烈/热烈/抢手/激化/火热/残酷 市场
+
+This alone demonstrates that the television business is not an easy world to survive in, a fact underlined by statistics that show that out of eighty European television networks no less than 50% took a loss in 1989.
+仅仅这一点就足以证明，要在电视行业里生存下来并非易事。统计数字尤其说明了这一事实：在80个欧洲电视网中，1989年出现亏损的不下50%。
+not an easy world to survive in｜不是一个容易生存的领域。|underline｜加下划线，引申为“强调”。|take a loss｜受亏损。
+仅/光/单/这就/只/就足以 证/说明/表明/显示/可见/看出 电视 生存/存活/活下/立足/维持/生计/存身/存续/活下来 难/非易/不易/不容易/不简单/不轻松/不是件容易/不是一件容易/并非/不好 统计/数据/数字 80/八十 欧洲 1989/一九八九/一千九百八十九 不下/不少/至少/不低/超过/多达/以上/不止/足有/过半 50/一半/半数/五十/过半/二分之一 亏/损失/赔
+
+Moreover, the integration of the European community will oblige television companies to cooperate more closely in terms of both production and distribution.
+此外，欧共体的一体化将迫使电视公司在出品和发行方面更加密切地合作。
+oblige sb. to do sth.｜迫使、责成某人做某事。Circumstances oblige me to do that. 意为“情况使我不得不那样做”。|in terms of｜根据，按照，在……方面。
+此外/而且/另外/再者/同时/还有/不仅如此/更/除此/再说 欧共体/欧洲共同体/欧洲/欧盟 一体/整合/融合/统一 迫使/使/要求/促/不得不/必须/逼/让/需要 电视 公司/企业/台/集团 制作/出品/生产/制片 发行/分销/分发/传播/播放/播出/发放/销售 密切/紧密/紧/深入 合作/协作/联手
+
+Creating a “European identity” that respects the different cultures and traditions which go to make up the connecting fabric of the Old continent is no easy task and demands a strategic choice—that of producing programs in Europe for Europe.
+不同的文化和传统将欧洲大陆连成一体，要创造出一种尊重这些不同文化和传统的“欧洲品牌”绝非易事，需要有一种战略选择——需要立足欧洲，为欧洲制作电视节目。
+Creating … is no easy task and demands …｜先抓住“创造……绝非易事，需要……”的主干，再调整语序，把长句拆短。|a “European identity” that respects …｜书中译作“一种尊重这些不同文化和传统的‘欧洲品牌’”。|the connecting fabric of the Old continent｜原指旧大陆的连接组织。这里的 the Old continent 指欧洲大陆，可译成“将欧洲大陆连成一体”。
+不同/多/各/差异 文化 传统 欧洲 连/纽带/联系/结合/维系/联结/交织/联/团结/凝聚/一体/构成 创/建/塑/形成/打造/树立 尊重/尊敬/兼顾/包容 品牌/身份/认同/特色/特征/形象/特性/标识/个性/标志/意识/一体性 难/非易/不容易/不易/不简单/不是一件容易/不是件容易 战略/策略 选择/决定/决策 制作/生产/创作/推出/打造/制片 节目 为欧洲/面向欧洲/服务欧洲/给欧洲/针对欧洲/为欧/供欧洲/欧洲观众/欧洲人
+
+This entails reducing our dependence on the North American market, whose programs relate to experiences and cultural traditions which are different from our own.
+这就需要减少我们对北美市场的依赖，因为北美的电视节目所涉及的经历感受和文化传统与我们的大不相同。
+entail doing sth.｜意味着必须做某事。此处指要减少对北美市场的依赖。|whose programs｜指北美市场的节目。教材把补充说明译为原因，用“因为”衔接。|our own｜代指我们自己的经历和文化传统。
+需要/意味着/要求/就要/必须/有必要/需/得/应当/应该/势必 减/降低/摆脱/削弱/少/缩小 北美 市场 依赖/依靠/倚赖/依存/依附/仰赖/依托 节目 经历/体验/经验/生活/感受 文化 传统 不同/大不相同/不相同/差异/区别/差别/有别/相异/不一样/迥异/不尽相同/大相径庭 我们/自己/欧洲/自身
+
+In order to achieve these objectives, we must concentrate more on coproductions, the exchange of news, documentary services and training.
+为了达到上述目标，我们必须更加注重合作生产，注重新闻、文献服务和培训的交流。
+in order to achieve these objectives｜句首的不定式短语说明目的，可译作“为了达到上述目标”。|concentrate more on｜把更多精力放在……上。书中重复“注重”，让后面的并列内容更清楚。
+达到/实现/完成/达成 目标/目的 必须/需要/应/务必/要/得 更/进一步/加大 注重/重视/集中/专注/关注/致力/侧重/着重/投入 合作/联合/合拍/共同/合制/协作 新闻 交换/交流/互换/共享/互通/分享/互相 文献/纪录/记录/资料/文档 培训/训练/培养
+
+This also involves the agreements between European countries for the creation of a European bank for Television Production which, on the model of the European Investments Bank, will handle the finances necessary for production costs.
+这也包括在欧洲各国之间达成协议，按照欧洲投资银行的模式建立一个欧洲电视制作银行，这个银行的创建将能解决生产成本的资金问题。
+involve the agreements between …｜包括在……之间达成协议。|on the model of｜按……的模式。|the European Investments Bank｜欧洲投资银行。
+也/还/同样/同时/又 包括/涉及/要求/需要/意味着/包含/涵盖 欧洲 各国/国家/多国/国与国/各方 协议/协定/共识/约定/条约/合约 建/设/创/成立/组建 电视 制作/生产/制片 银行 模式/模仿/仿/参照/参考/为例/借鉴/效法/按照/样板/蓝本/原型/模型 投资银行/投资行 解决/负责/处理/管理/筹/提供/承担/支付/安排/办理/负担 资金/融资/费用/财务/经费/款项/金钱/开支/财力
+
+In dealing with a challenge on such a scale, it is no exaggeration to say “Unity we stand, divided we fall”—and if I had to choose a slogan it would be “Unity in our diversity.”
+应对如此大规模的挑战，可以毫不夸张地说：“联合，我们就生存；分裂，我们就灭亡”——如果我不得不选择一个口号，那就选择“求同存异的联合”。
+a challenge on such a scale｜如此规模的挑战。|Unity we stand, divided we fall｜书中直译为“联合，我们就挺住；分开，我们就倒下”。|Unity in our diversity｜直译为“我们多样性的联合”，意译为“求同存异的联合”。|校读｜照片中印作 Unity we stand，英语谚语常作 United we stand, divided we fall。
+挑战 规模/巨大/重大/严峻/大/如此/这样/这般 不夸/不为过/不算夸/不算过/并非夸/不算是夸/丝毫不夸/不为夸/不为言过/不是夸 团结/联合/合则/合力/统一/齐心/一致/合而 生存/站/立/胜/挺/存/兴/力量/成功/生/强/不倒 分/散/不团结 亡/倒/败/垮/衰/死/灭/弱/输 选/挑/定/提/用 口号/标语/格言/座右铭 求同存异/多样/多元/差异/不同/和而不同/异中求同/多样性/各异
+
+A unity of objectives that nonetheless respect the varied peculiarities of each country.
+不过，这种目标的联合会尊重各国的不同特色。
+unity of objectives｜各种目标的联合。|nonetheless｜虽然如此，但是。
+目标/目的 联合/一致/统一/共同/团结/相同/整合/融合/合一/结合 不过/却/依然/仍/同时/但/然而/尽管/也/还是/又/依旧 尊重/尊敬/顾及/兼顾/包容 各国/不同国家/每个国家/各个国家/各自/各国家 特色/特性/特点/特征/特质/独特/差异/个性/不同/特殊`);
+
+bank(5, `Human beings in all times and places think about their world and wonder at their place in it.
+无论何时何地人类都在考虑他们所生活的世界，想知道自己在这个世界中处于什么位置。
+their world / it｜their world 指“他们所生活的世界”。句末的 it 回指这个世界，可重复译出，使意思清楚。|in all times and places｜无论在何时何地。|wonder｜可表示“觉得奇怪、惊奇、想知道”。如 I wonder at his rudeness. 意为“我对他的粗鲁感到奇怪”。
+人类/人们/世人/人/大家 何时/古今/时代/时候/时间/时期/时空/历来/一直/何地/自古 地/处/空间/中外/全球/各处/四方/时空/角落 思/考虑/想/琢磨/探索/反思 世界/天地/环境/世间 想知道/好奇/想弄清/想了解/想明白/探/惊/疑惑/思索/思考/追问/想弄明白/思量/想知/何处/什么 位/角色/何处/处境/何方/定位
+
+Humans are thoughtful and creative, possessed of insatiable curiosity.
+人类善于思考，富于创造，充满求知欲。
+possess｜拥有，占有。例如 He possesses two cars. 意为“他有两辆汽车”。possessed of 在句中表示“具有”。|insatiable｜不知足的，不断渴求的。be insatiable in learning 意为“学而不厌”。
+人类/人们/人 思/善想/想法/动脑 创造/创意/创新/创造性/独创 好奇/求知/求索/探究 充满/无穷/无尽/无限/满足/强烈/旺盛/不竭/永无/永不/难以/无止/不知/极强/不息/无休/十足/不尽/不完/不倦
+
+Furthermore, humans have the ability to modify the environment in which they live, thus subjecting all other life forms to their own peculiar ideas and fancies.
+而且，人类还有能力改变自己的生存环境，从而让所有其他形式的生命服从人类独特的想法和想象。
+in which they live｜定语从句修饰 environment，可合译为“自己的生存环境”。|modify｜变更、修改、缓和、减轻。modify the terms of a contract 即“修正合同条款”。|subject sth. to …｜使……服从或受到……。注意主语是人类，受支配的是其他生命形式。
+而且/此外/另外/还/再者/不仅如此/更/并且/同时 人 能力/能够/可以/有本事/能 改/变/调整/塑造 环境 从而/因此/进而/于是/因而/这样/使/让 所有/一切/全部/都/各种/其他/其它 生命/生物/物种/生灵 服从/屈从/听从/支配/受/影响/控制/遵从/顺从/顺应/摆布/随/听命/从属/制约 独特/特有/特别/奇特/特定/特殊/古怪/奇怪/自身/自己的 想法/思想/观念/主意/意愿/念头/理念/意念/意志 想象/幻想/想像/奇想/喜好/爱好/想入非非/异想/偏好
+
+Therefore, it is important to study humans in all their richness and diversity in a calm and systematic manner, with the hope that the knowledge resulting from such studies can lead humans to a more harmonious way of living with themselves and with all other life forms on this planet Earth.
+因此，重要的是以平静的心态、系统的方式来研究人类的一切丰富内涵和差异，以期从中获得的知识能够使人类之间以及与地球上其他的生物和谐相处。
+长句化短｜that 引出的同位语从句说明 hope 的内容。先说怎样研究人类，再交代研究的目的。|all their richness and diversity｜一切丰富的内涵和差异。|in a calm and systematic manner｜以平静和系统的方式。|a more harmonious way of living｜一种更加和睦的生活方式。
+因此/所以/因而/故/由此/为此 重要/必要/关键/要紧/至关 平静/冷静/沉着/平和/客观/理性/沉静 系统/有条理/有序 研究/考察/探究/分析 人类/人们 丰富/丰富性/复杂/多彩/丰富多彩 多样/差异/多元/不同/多变/各异/千差万别 希望/以期/期望/期待/期盼/以便/为了/愿/盼/期冀 知识/认识/成果/所学 人类之间/彼此/自身/自己/人和人/人与人/同类/人类相互/内部/人类与人类/相互 地球/星球 生物/生命/物种/生灵 和谐/和睦/融洽/和平
+
+“Anthropology” derives from the Greek words anthropos “human” and logos “the study of.” By its very name, anthropology encompasses the study of all humankind.
+“人类学”一词源于希腊词 anthropos（人类）和 logos（对……的研究）。根据这一名称，我们知道人类学包括对所有人类的研究。
+derive from｜获得、导出、起源于。derive knowledge from books 指从书中获得知识。|encompass｜包括、包含，也有“环绕”之意，如 a reservoir encompassed by mountains 是“群山环绕的水库”。
+人类学 源/来自/由/衍生/出自 希腊 人/anthropos 研究/学问/学科/logos 名/字面/词义/词意/顾名思义/词本身/词源/字义/词可 包/涵盖/囊括/研究/涉及 所有/全/整个人类/一切/整个人群/每个/全部
+
+Social science is that branch of intellectual enquiry which seeks to study humans and their endeavors in the same reasoned, orderly, systematic, and dispassioned manner that natural scientists use for the study of natural phenomena.
+社会科学是知识探索的一个分支，它力图像自然科学家研究自然现象那样，用理性、有序、系统和冷静的方式研究人类及其行为。
+定语从句｜先理清修饰 manner 的定语，再将自然科学家的研究方式单独译出。|dispassioned｜按 dis + passion + ed 推知为“不带激情的”，可译作“冷静的”。|分译法｜打破原句结构，先交代学科归属，再依次译出研究方式和对象。
+社会科学/社科 知识/学术/学问/智力/科学探索/学识/求知/理智 分支/领域/一门/学科/一支 研究/探究/考察 人类/人们 行为/活动/努力/事业/实践/作为/行动/所作所为 理性/理智/合理/推理/合乎逻辑 有序/有条/有秩序/有组织/严谨/条理/井然 系统 冷静/客观/公正/不带/不掺/不含/超然/中立/不受/无偏/平静/不偏/无感情 自然科学家/自然学家/自然科学 现象/自然界 一样/相同/同样/如/像/相似/相仿/那样/借鉴/相一致
+
+Social science disciplines include geography, economics, political science, psychology, and sociology. Each of these social sciences has a subfield or specialization which lies particularly close to anthropology.
+社会科学的学科范围包括地理学、经济学、政治学、心理学和社会学。社会科学中的每个学科均有特别接近人类学的分支领域或专业。
+subfield｜子域，分支。|close to｜接近于，在附近。这里说的是学科关系密切。
+社会科学/社科 地理 经济 政治 心理 社会学 每/各/都/均 分支/分科/子/分领域/细分 专/方向 接近/密切/相近/近似/紧密/相关/邻近/贴近/联系/关联/相似/亲近/交叉 人类学
+
+All the social sciences focus upon the study of humanity. Anthropology is a field-study oriented discipline which makes extensive use of the comparative method in analysis.
+所有社会科学都着重于对人类的研究。人类学是一门以实地研究为方向的学科，在分析中广泛地使用比较的方法。
+focus upon｜着重于，集中于。focus one’s mind on work 即“集中精力于工作”。|orient｜为……定方向或定位。field-study oriented 即“以实地研究为方向的”。|orient … to …｜如 orient our products to the needs of the market，指使产品适应市场的需要。
+所有/各/一切/都/每/全部 社会科学/社科 集中/侧重/关注/聚焦/着重/核心/重视/专注/中心/致力/重点/围绕/注重/研究对象/以研究 人类/人性/人的/人文/研究人 人类学 实地/田野/现场/野外/实证/实地考察 学科/科学/学问/专业 分析 广泛/普遍/大量/经常/广为/充分/广/多用 比较/对比
+
+The emphasis on data gathered first-hand, combined with a cross-cultural perspective brought to the analysis of cultures past and present, makes this study a unique and distinctly important social science.
+强调收集第一手资料，加上在分析过去和现在文化形态时采用跨文化视角，使这一研究成为一门独特并且非常重要的社会科学。
+The emphasis on … makes this study …｜先抓主干，“对……的强调使这一研究成为……”。|combined with …｜引出跨文化视角。brought to the analysis of cultures past and present 修饰 perspective，可顺着原文次序处理。|perspective｜这里指观点、看法。see things in perspective 即“正确地观察事物”。
+强调/注重/重视/看重/关注/侧重/着重/重在 一手/亲自/直接/原始 资料/数据/材料/信息 跨文化/跨越文化/不同文化/多元文化/文化间/跨越不同文化/文化比较 视角/角度/眼光/观点/视野/观念/方法/视点/视域 过去/以往/历史/古今/古代/从前/昔日/以前/古往 现在/当下/现代/古今/现今/当今/今天/当前/当代/至今 分析/研究/考察 独特/独有/特殊/与众不同/独一/别具/独到/独树一帜/独具/特色 重要/关键/意义重大/举足轻重/不可或缺 社会科学/社科
+
+Anthropological analyses rest heavily upon the concept of culture. Sir Edward Tylor’s formulation of the concept of culture was one of the great intellectual achievements of 19th century science.
+人类学的分析大量地依靠文化的概念。爱德华·泰勒爵士对文化概念的阐述是19世纪科学的伟大知识成就之一。
+rest upon｜rest 与 on、upon、against 连用，表示“倚靠、依赖”。如 I rested my elbows on the table. 意为“我把胳膊肘放在桌子上”。|Sir Edward Tylor｜爱德华·泰勒爵士（1832—1917），英国人类学家。其泛灵论研究及对文化的定义在人类学界有很大影响。
+人类学 分析/研究 大量/很大/主要/高度/极/深/强烈/很/严重/十分/非常/大多/在很大程度/重要/很大程度 依/倚/建立/基于/基础/借助/凭借/立足 文化 概念/定义/观念 泰勒/泰洛/泰罗/泰乐/Tylor 阐/提出/表述/定义/界定/论述/形成/构建/解释/创立/确立 19世纪/十九世纪 科学/学术 成就/成果/贡献/突破 之一/一项/一个
+
+Tylor defined culture as “that complex whole which includes belief, art, morals, law, custom, and any other capabilities and habits acquired by man as a member of society.”
+泰勒把文化定义为“一个复合整体，它包括人作为社会成员所获得的信仰、艺术、道德、法律、风俗以及其他能力和习惯”。
+define … as …｜把……定义为……。主干为 Tylor defined culture as …。|that complex whole｜复合的整体。which includes … 修饰这个整体，可另起分句。|acquired by …｜过去分词短语修饰 any other capabilities and habits，注意译成汉语时调整位置。
+泰勒/泰洛/泰罗/泰乐/Tylor 文化 定义/界定/解释/认为/是指/指的是/称为/视为/描述 整体/综合体/集合/总体/总和/复合体/统一体/综合/组合 包/含/由/囊括/涵盖 信仰/信念/信奉/信条/信教 艺术 道德/伦理 法律/法规/法制 风俗/习俗/风尚/惯例/习惯 能力/技能/才能/本领/才干 习惯/习性/习气 获/习得/后天/学到/得到/养成/形成/掌握/具备 社会成员/社会的一员/社会中的一员/社会的成员/社会一员/社会中/社会群体
+
+This insight, so profound in its simplicity, opened up an entirely new way of perceiving and understanding human life.
+这种洞察力是如此简单而深刻，它开辟了感知和理解人类生活的一种全新的方法。
+so profound in its simplicity｜简单之中又如此深刻。|profound｜可指意义深远、深奥、渊博或深刻。如 a profound theory 指深奥的理论，profound knowledge 指渊博的知识。|open up｜展现，打开。open up new possibilities 指“提供新的可能性”。
+洞察/见解/认识/观点/看法/见地/领悟/理解/真知/发现/洞见/远见/观察 简/朴素/浅显/平实 深/精辟/高远 开/提供/创造/带来/引出/使/找到/展现/揭示 新 感知/感受/看/观察/认识/认知/体察/感悟/察觉/觉察/审视/理解和认识/感官/感应 理解/明白/了解/领会/解读/认识 人类/人的/人们 生活/生命/人生/生存 方式/方法/途径/路径/道路/视角/角度/思路/渠道/办法/视野
+
+Implicit within Tylor’s definition is the concept that culture is learned, shared, and patterned behavior.
+在泰勒对文化的含蓄定义中，文化的概念是被学习、被分享和被模式化的行为。
+倒装句｜主语是 the concept。可先交代泰勒的定义，再译其中隐含的概念。|that culture is learned, shared, and patterned behavior｜that 引导同位语从句，说明 concept 的内容。
+泰勒/泰洛/泰罗/泰乐/Tylor 定义/界定/解释/阐释/阐述/表述 隐/含/蕴/暗/体现/可见/流露/揭示/反映 文化 学/习得/后天/习成 共享/分享/共有/共同/公有/共用/群体/共通 模式/规律/规范/定型/固定/有序/范式/程式/规则/类型 行为/行动
+
+Thus, the anthropological concept of “culture,” like the concept of “set” in mathematics, is an abstract concept which makes possible immense amounts of concrete research and understanding.
+因此，人类学中的“文化”概念就像数学中“集”的概念一样，是一个抽象概念，它使大量的具体研究和认识成为可能。
+make sth. possible｜使……成为可能。|长宾语后置｜宾语 immense amounts of concrete research and understanding 很长。英语为避免头重脚轻，将它放在 possible 之后，译成汉语时可以还原语序。
+因此/这样/所以/由此/可见/于是/故/从而/因而 人类学 文化 数学 集 像/同/一样/如/类似/相似/正似 抽象 概念/观念/理念 大量/许多/很多/海量/无数/众多/巨量/极多/广泛/巨/丰富 具体/实际/实证/实质 研究/探究/探索/调查 认识/理解/了解/认知/领会/掌握/认清 可能/得以/能/实现/成为现实/提供/可行`);
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+const answer = $('answer');
+const picker = $('picker');
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+const storageKey = 'yixi-translation-progress-v1';
+const voiceHelp = Speech
+  ? '可用网页麦克风或中文键盘听写。'
+  : '语音输入可用中文键盘上的听写麦克风。';
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+const saved = loadProgress();
+const drafts = saved.drafts || {};
+const submissions = saved.submissions || {};
+const seen = new Set(saved.seen || []);
+const history = saved.history || [];
+
+function randomQuestion(pool) {
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+let current = questions.find(q => q.id === saved.current) || randomQuestion(questions);
+seen.add(current.id);
+let pickedUnit = current.unit;
+let recognition = null;
+let recording = false;
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      current: current.id, drafts, submissions, seen: [...seen], history
+    }));
+  } catch {
+    $('storage-message').textContent = '浏览器未能保存进度，关闭页面前请保留需要的译文。';
+  }
+}
+
+function button(text, classes, click) {
+  const item = document.createElement('button');
+  item.textContent = text;
+  item.className = classes;
+  item.type = 'button';
+  item.addEventListener('click', click);
+  return item;
+}
+
+function node(tag, text, classes) {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (classes) item.className = classes;
+  return item;
+}
+
+function updateProgress() {
+  const count = questions.filter(q => submissions[q.id]).length;
+  $('overall-count').textContent = count + ' / ' + questions.length;
+  $('mobile-overall').textContent = '已练 ' + count + ' / ' + questions.length;
+  const meter = $('overall-progress');
+  meter.max = questions.length;
+  meter.value = count;
+  const unitNav = $('unit-list');
+  if (!unitNav.children.length) {
+    for (const u of units) {
+      const unitButton = button('', 'side-unit', () => openPicker(u));
+      unitButton.append(node('span', String(u.id).padStart(2, '0'), 'unit-num'));
+      const labels = node('span');
+      labels.append(node('strong', u.name + ' · ' + u.a), node('small'));
+      unitButton.append(labels);
+      unitNav.append(unitButton);
+    }
+  }
+  units.forEach((u, index) => {
+    const unitButton = unitNav.children[index];
+    unitButton.setAttribute('aria-current', String(u === current.unit));
+    unitButton.querySelector('small').textContent = u.theme + ' · ' + u.list.filter(q => submissions[q.id]).length + '/' + u.list.length;
+  });
+  const progress = $('unit-progress');
+  progress.replaceChildren(...current.unit.list.map(q => {
+    const classes = 'segment' + (submissions[q.id] ? ' done' : '') + (q === current ? ' current' : '');
+    const segment = node('span', '', classes);
+    segment.setAttribute('aria-hidden', 'true');
+    return segment;
+  }));
+  progress.setAttribute('aria-label', '本单元已练 ' + current.unit.list.filter(q => submissions[q.id]).length + ' 题');
+}
+
+function renderFeedback(scoreResult, moveFocus = false) {
+  const panel = $('review');
+  const visible = Boolean(scoreResult);
+  panel.hidden = !visible;
+  $('retry').hidden = !visible;
+  $('submit').textContent = visible ? '重新评分' : '提交译文';
+  if (!visible) {
+    $('reference').textContent = '';
+    $('notes').replaceChildren();
+    $('misses').replaceChildren();
+    $('warnings').replaceChildren();
+    return;
+  }
+
+  const {score, covered, missing, warnings} = scoreResult;
+  $('score').textContent = score;
+  $('score-summary').textContent = current.unit.name + ' · 第 ' + current.n + ' 题 · 识别到 ' + covered.length + '/' + current.groups.length + ' 个要点';
+  $('warnings').hidden = !warnings.length;
+  $('warnings').replaceChildren(...warnings.map(line => node('p', line)));
+  $('coverage').hidden = !missing.length;
+  $('misses').replaceChildren(...missing.map(term => node('li', term)));
+  $('reference').textContent = current.zh;
+
+  $('notes-title').textContent = current.supplement ? '补充讲解' : '教材翻译重点';
+  const caption = $('notes-caption');
+  caption.hidden = !current.supplement;
+  caption.textContent = current.supplement ? '教材本题给出参考译文，以下是补充的翻译提示。' : '';
+  $('notes').replaceChildren(...current.notes.map(([term, meaning]) => {
+    const detail = node('div');
+    detail.append(node('dt', term), node('dd', meaning));
+    return detail;
+  }));
+
+  if (moveFocus) {
+    $('review-title').focus({preventScroll: true});
+    panel.scrollIntoView({block: 'start'});
+  }
+}
+
+function clearError() {
+  $('answer-error').hidden = true;
+  answer.removeAttribute('aria-invalid');
+}
+
+function updateLength() {
+  $('answer-length').textContent = [...answer.value.trim()].length + ' 字';
+}
+
+function renderQuestion(moveFocus = false) {
+  const u = current.unit;
+  $('unit-tag').textContent = u.name;
+  $('position').textContent = '第 ' + current.n + ' / ' + u.list.length + ' 题';
+  $('topic').textContent = u.theme;
+  $('skill').textContent = u.a + ' · ' + u.b;
+  $('english').textContent = current.en;
+  $('source-meta').textContent = '考研英语 ' + u.year + ' · 教材 ' + current.page + ' 页';
+  const submission = submissions[current.id];
+  const hasDraft = Object.hasOwn(drafts, current.id);
+  answer.value = hasDraft ? drafts[current.id] : submission || '';
+  clearError();
+  updateLength();
+  $('voice-status').textContent = voiceHelp;
+  $('prev').disabled = !history.length;
+  $('next').textContent = seen.size < questions.length ? '随机下一题' : '开始新一轮';
+  renderFeedback(submission && !hasDraft ? grade(current, submission) : null);
+  updateProgress();
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    $('topic').focus({preventScroll: true});
+  }
+}
+
+function goTo(q, remember = true) {
+  if (!q) return;
+  abortVoice();
+  if (picker.open) picker.close();
+  if (remember && q !== current) history.push(current.id);
+  current = q;
+  seen.add(q.id);
+  persist();
+  renderQuestion(true);
+}
+
+function nextRandom() {
+  let candidates = questions.filter(q => !seen.has(q.id));
+  if (!candidates.length) {
+    seen.clear();
+    candidates = questions.filter(q => q !== current);
+  }
+  goTo(randomQuestion(candidates));
+}
+
+function renderPicker() {
+  const oldUnit = document.activeElement?.dataset.pickUnit;
+  $('picker-units').replaceChildren(...units.map(u => {
+    const item = button('第' + ['一','二','三','四','五'][u.id - 1] + '单元', 'button outline', () => {
+      pickedUnit = u;
+      renderPicker();
+    });
+    item.dataset.pickUnit = u.id;
+    item.setAttribute('aria-pressed', String(u === pickedUnit));
+    return item;
+  }));
+  if (oldUnit) $('picker-units').querySelector('[data-pick-unit="' + oldUnit + '"]')?.focus();
+  $('picker-summary').textContent = pickedUnit.a + ' · ' + pickedUnit.theme + ' · 已练 ' + pickedUnit.list.filter(q => submissions[q.id]).length + '/' + pickedUnit.list.length;
+  $('picker-questions').replaceChildren(...pickedUnit.list.map(q => {
+    const done = submissions[q.id];
+    const item = button(String(q.n), 'button outline pick-question' + (done ? ' done' : ''), () => goTo(q));
+    item.setAttribute('aria-label', '第 ' + q.n + ' 题' + (done ? '，已提交' : '，未提交'));
+    if (q === current) item.setAttribute('aria-current', 'true');
+    return item;
+  }));
+}
+
+function openPicker(unit) {
+  abortVoice();
+  $('voice-status').textContent = voiceHelp;
+  pickedUnit = unit;
+  renderPicker();
+  picker.showModal();
+}
+
+function saveDraft() {
+  drafts[current.id] = answer.value;
+  persist();
+  updateLength();
+  clearError();
+  if (!$('review').hidden) renderFeedback(null);
+}
+
+function micState(active) {
+  recording = active;
+  $('mic').setAttribute('aria-pressed', String(active));
+  $('mic-label').textContent = active ? '停止听写' : '语音输入';
+  $('submit').disabled = active;
+}
+
+function abortVoice() {
+  const running = recognition;
+  recognition = null;
+  if (running) {
+    try { running.abort(); } catch {}
+  }
+  micState(false);
+}
+
+function fallback() {
+  $('voice-status').textContent = '请点开输入框，再点 iPhone 中文键盘上的听写麦克风。看不到麦克风时，在「设置 → 通用 → 键盘」打开「启用听写」。';
+  answer.focus();
+}
+
+function toggleVoice() {
+  if (recording && recognition) {
+    try {
+      recognition.stop();
+      $('voice-status').textContent = '正在处理最后一句…';
+    } catch {
+      abortVoice();
+      fallback();
+    }
+    return;
+  }
+  if (!Speech || !window.isSecureContext) {
+    fallback();
+    return;
+  }
+
+  const session = new Speech();
+  recognition = session;
+  session.lang = 'zh-CN';
+  session.continuous = false;
+  session.interimResults = true;
+  const questionId = current.id;
+  let inserted = false;
+  let failed = false;
+  let caret = answer.selectionStart;
+  let end = answer.selectionEnd;
+  micState(true);
+  $('voice-status').textContent = '正在等待麦克风…';
+  session.onstart = () => {
+    if (recognition === session) $('voice-status').textContent = '正在听写，请说出中文译文。';
+  };
+  session.onresult = event => {
+    if (recognition !== session || current.id !== questionId) return;
+    let partial = '';
+    for (let index = event.resultIndex; index < event.results.length; index++) {
+      const result = event.results[index];
+      const transcript = result[0].transcript.trim();
+      if (!result.isFinal) {
+        partial += transcript;
+        continue;
+      }
+      if (!transcript) continue;
+      const text = transcript.slice(0, answer.maxLength - answer.value.length + (end - caret));
+      answer.setRangeText(text, caret, end, 'end');
+      caret += text.length;
+      end = caret;
+      inserted = true;
+      saveDraft();
+    }
+    $('voice-status').textContent = partial ? '正在识别｜' + partial : '语音已转成文字。';
+  };
+  session.onerror = () => {
+    if (recognition !== session) return;
+    failed = true;
+    recognition = null;
+    micState(false);
+    fallback();
+  };
+  session.onend = () => {
+    if (recognition !== session) return;
+    recognition = null;
+    micState(false);
+    if (failed) return;
+    if (inserted) $('voice-status').textContent = '听写完成，可以修改后提交。';
+    else fallback();
+  };
+  try { session.start(); } catch {
+    abortVoice();
+    fallback();
+  }
+}
+
+answer.addEventListener('input', () => {
+  if (recording) {
+    abortVoice();
+    $('voice-status').textContent = voiceHelp;
+  }
+  saveDraft();
+});
+$('mic').addEventListener('click', toggleVoice);
+$('open-picker').addEventListener('click', () => openPicker(current.unit));
+$('close-picker').addEventListener('click', () => picker.close());
+$('prev').addEventListener('click', () => {
+  const previous = history.pop();
+  goTo(questions.find(q => q.id === previous), false);
+});
+$('next').addEventListener('click', nextRandom);
+$('retry').addEventListener('click', () => {
+  answer.value = '';
+  saveDraft();
+  answer.focus();
+});
+$('answer-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (recording) return;
+  const text = answer.value.trim();
+  if (!/[\u3400-\u9fff]/.test(text)) {
+    $('answer-error').textContent = '请先输入中文译文。';
+    $('answer-error').hidden = false;
+    answer.setAttribute('aria-invalid', 'true');
+    answer.focus();
+    return;
+  }
+  submissions[current.id] = text;
+  delete drafts[current.id];
+  answer.value = text;
+  persist();
+  clearError();
+  updateLength();
+  answer.blur();
+  renderFeedback(grade(current, text), true);
+  updateProgress();
+});
+renderQuestion();
+persist();
+
+  </script>
+</body>
+</html>
