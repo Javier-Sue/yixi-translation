@@ -103,6 +103,13 @@ progress::-moz-progress-bar { background: var(--green); }
   letter-spacing: .04em;
 }
 .position { color: #e4eee5; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.save-question {
+  margin: -7px 0 -7px auto; padding: 7px 10px; gap: 5px;
+  color: #fff; background: #ffffff0c; border-color: #ffffff55; font-size: .88rem;
+}
+.save-question:focus-visible { outline-color: white; }
+.save-question[aria-pressed=true] { background: #fff0be; color: #684905; border-color: #fff0be; }
+.save-question[aria-pressed=true] svg { fill: #eaae28; stroke: #976600; }
 .question-heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 13px; row-gap: 5px; margin: 17px 0; }
 .question-heading h2 {
   font-family: "Songti SC", SimSun, serif; font-weight: 700;
@@ -186,6 +193,24 @@ dialog::backdrop { background: #0d291f99; }
 .pick-question { padding-inline: 3px; font-variant-numeric: tabular-nums; }
 .pick-question.done { background: #eaf2e3; }
 .pick-question[aria-current=true] { color: #fff; background: var(--green); }
+.pick-question.starred { position: relative; }
+.pick-question.starred::after { content: '★'; color: #b07a0a; position: absolute; top: 1px; right: 3px; font-size: 12px; }
+.pick-question.starred[aria-current=true]::after { color: #ffdb83; }
+.picker-tabs { display: flex; margin: 14px 0; padding: 4px; background: var(--canvas); border-radius: 13px; }
+.picker-tabs button { flex: 1; color: var(--muted); background: none; border: 0; min-height: 44px; border-radius: 10px; font-size: .93rem; font-weight: 650; }
+.picker-tabs [aria-pressed=true] { color: var(--green); background: white; box-shadow: 0 1px 4px #123b2d20; }
+#favorite-count { margin-left: 3px; font-variant-numeric: tabular-nums; }
+.empty-favorites { padding: 18px 12px 24px; text-align: center; color: var(--muted); line-height: 1.8; }
+#random-favorite { width: 100%; }
+#favorite-list { max-height: 45vh; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; }
+.favorite-row { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.favorite-row button { border: 0; background: none; border-radius: 8px; }
+.favorite-row button:hover { background: var(--canvas); }
+.favorite-row button:focus-visible { outline-offset: -2px; }
+.favorite-pick { flex: 1; min-width: 0; text-align: left; padding: 13px 8px; color: var(--ink); }
+.favorite-pick strong { font-size: .85rem; color: var(--green); }
+.favorite-pick span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 1.04rem/1.4 Georgia, serif; margin-top: 5px; overflow-wrap: anywhere; }
+.remove-favorite { width: 44px; height: 44px; color: #a66d00; font-size: 1.4rem; }
 .script-notice { text-align: center; margin: 16px; }
 @media (max-width: 780px) {
   .layout { display: block; padding-block-start: 15px; }
@@ -204,6 +229,11 @@ dialog::backdrop { background: #0d291f99; }
   .review-header, .review-body { padding: 16px; }
 }
 @media (max-width: 360px) {
+  .question-top { gap: 6px; }
+  .unit-tag { padding-inline: 7px; }
+  .position { font-size: .8rem; }
+  .save-question { padding-inline: 6px; }
+  .picker-units { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .wrap { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
   .question { padding: 14px; }
   .browse { padding-inline: 10px; }
@@ -239,6 +269,10 @@ dialog::backdrop { background: #0d291f99; }
         <div class="question-top">
           <span class="unit-tag" id="unit-tag"></span>
           <span class="position" id="position"></span>
+          <button type="button" class="button save-question" id="favorite" aria-label="收藏本题" aria-pressed="false">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4 15 8.6 22 9.5 17 14.4 18.2 21.3 12 18 5.8 21.3 7 14.4 2 9.5 9 8.6Z"/></svg>
+            <span id="favorite-label">收藏</span>
+          </button>
         </div>
         <div class="question-heading">
           <h2 id="topic" tabindex="-1"></h2>
@@ -300,7 +334,7 @@ dialog::backdrop { background: #0d291f99; }
         <span class="pager-progress" id="mobile-overall"></span>
         <button class="button outline" type="button" id="next">随机下一题</button>
       </nav>
-      <p class="storage-message" id="storage-message">草稿和答题进度保存在当前浏览器</p>
+      <p class="storage-message" id="storage-message">收藏、草稿和答题进度保存在当前浏览器</p>
     </div>
   </main>
   <dialog id="picker" aria-labelledby="picker-title">
@@ -308,12 +342,21 @@ dialog::backdrop { background: #0d291f99; }
       <h2 id="picker-title">选择题目</h2>
       <button class="button outline small" id="close-picker" type="button" autofocus>关闭</button>
     </div>
+    <div class="picker-tabs">
+      <button type="button" id="show-units" aria-pressed="true">按单元选题</button>
+      <button type="button" id="show-favorites" aria-pressed="false">我的收藏 <span id="favorite-count">0</span></button>
+    </div>
     <div id="picker-units" class="picker-units" aria-label="选择单元"></div>
     <p id="picker-summary" class="picker-summary"></p>
     <div id="picker-questions" class="picker-questions"></div>
+    <div id="favorites-panel" hidden>
+      <p class="empty-favorites" id="empty-favorites">还没有收藏。点题目右上角的「☆ 收藏」，就能在这里找到它。</p>
+      <button class="button primary" type="button" id="random-favorite">随机练一道收藏题</button>
+      <div id="favorite-list"></div>
+    </div>
   </dialog>
   <noscript><p class="script-notice">请启用浏览器的 JavaScript 后重新打开网页。</p></noscript>
-  <script>
+<script>
 'use strict';
 const units=[
   ['第一单元','翻译原则','忠实通顺','达尔文的自述',2008,'3 3 4 4 4 4 5 5 5 5 5 5–6 6 6 6 6'],
@@ -828,7 +871,8 @@ function loadProgress() {
 const saved = loadProgress();
 const drafts = saved.drafts || {};
 const submissions = saved.submissions || {};
-const seen = new Set(saved.seen || []);
+const byId = new Map(questions.map(q => [q.id, q]));
+const favorites = new Set(Array.isArray(saved.favorites) ? saved.favorites.filter(id => byId.has(id)) : []);
 const history = saved.history || [];
 
 function randomQuestion(pool) {
@@ -836,7 +880,6 @@ function randomQuestion(pool) {
 }
 
 let current = questions.find(q => q.id === saved.current) || randomQuestion(questions);
-seen.add(current.id);
 let pickedUnit = current.unit;
 let recognition = null;
 let recording = false;
@@ -844,10 +887,10 @@ let recording = false;
 function persist() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({
-      current: current.id, drafts, submissions, seen: [...seen], history
+      current: current.id, drafts, submissions, history, favorites: [...favorites]
     }));
   } catch {
-    $('storage-message').textContent = '浏览器未能保存进度，关闭页面前请保留需要的译文。';
+    $('storage-message').textContent = '当前浏览器无法保存收藏和进度，刷新后可能丢失。';
   }
 }
 
@@ -948,22 +991,22 @@ function updateLength() {
   $('answer-length').textContent = [...answer.value.trim()].length + ' 字';
 }
 
-function renderQuestion(moveFocus = false) {
+function renderQuestion(moveFocus = false, practice = false) {
   const u = current.unit;
   $('unit-tag').textContent = u.name;
   $('position').textContent = '第 ' + current.n + ' / ' + u.list.length + ' 题';
   $('topic').textContent = u.theme;
   $('skill').textContent = u.a + ' · ' + u.b;
   $('english').textContent = current.en;
+  updateFavorite();
   $('source-meta').textContent = '考研英语 ' + u.year + ' · 教材 ' + current.page + ' 页';
-  const submission = submissions[current.id];
+  const submission = practice ? null : submissions[current.id];
   const hasDraft = Object.hasOwn(drafts, current.id);
   answer.value = hasDraft ? drafts[current.id] : submission || '';
   clearError();
   updateLength();
   $('voice-status').textContent = voiceHelp;
   $('prev').disabled = !history.length;
-  $('next').textContent = seen.size < questions.length ? '随机下一题' : '开始新一轮';
   renderFeedback(submission && !hasDraft ? grade(current, submission) : null);
   updateProgress();
   if (moveFocus) {
@@ -972,24 +1015,66 @@ function renderQuestion(moveFocus = false) {
   }
 }
 
-function goTo(q, remember = true) {
+function goTo(q, {remember = true, practice = false} = {}) {
   if (!q) return;
   abortVoice();
   if (picker.open) picker.close();
   if (remember && q !== current) history.push(current.id);
   current = q;
-  seen.add(q.id);
   persist();
-  renderQuestion(true);
+  renderQuestion(true, practice);
 }
 
 function nextRandom() {
-  let candidates = questions.filter(q => !seen.has(q.id));
-  if (!candidates.length) {
-    seen.clear();
-    candidates = questions.filter(q => q !== current);
-  }
-  goTo(randomQuestion(candidates));
+  const candidates = questions.filter(q => q !== current);
+  goTo(randomQuestion(candidates), {practice: true});
+}
+
+function updateFavorite() {
+  const active = favorites.has(current.id);
+  $('favorite').setAttribute('aria-pressed', String(active));
+  $('favorite-label').textContent = active ? '已收藏' : '收藏';
+  $('favorite-count').textContent = favorites.size;
+}
+
+function toggleFavorite(id) {
+  if (!favorites.delete(id)) favorites.add(id);
+  updateFavorite();
+  persist();
+}
+
+function renderFavorites() {
+  $('empty-favorites').hidden = favorites.size > 0;
+  $('random-favorite').hidden = favorites.size === 0;
+  $('favorite-list').replaceChildren(...[...favorites].reverse().map((id, index) => {
+    const q = byId.get(id);
+    const row = node('div', '', 'favorite-row');
+    const label = q.unit.name + ' · 第 ' + q.n + ' 题';
+    const pick = button('', 'favorite-pick', () => goTo(q, {practice: true}));
+    const preview = node('span', q.en);
+    preview.lang = 'en';
+    pick.append(node('strong', label + (submissions[id] ? ' · 已练' : '')), preview);
+    const remove = button('★', 'remove-favorite', () => {
+      toggleFavorite(id);
+      renderFavorites();
+      const rows = $('favorite-list').children;
+      const next = rows[index] || rows[index - 1];
+      (next ? next.querySelector('button') : $('show-favorites')).focus({preventScroll: true});
+    });
+    remove.setAttribute('aria-label', '取消收藏' + label);
+    remove.title = '取消收藏';
+    row.append(pick, remove);
+    return row;
+  }));
+}
+
+function showFavorites(active) {
+  $('show-units').setAttribute('aria-pressed', String(!active));
+  $('show-favorites').setAttribute('aria-pressed', String(active));
+  $('favorites-panel').hidden = !active;
+  $('picker-units').hidden = $('picker-summary').hidden = $('picker-questions').hidden = active;
+  if (active) renderFavorites();
+  else renderPicker();
 }
 
 function renderPicker() {
@@ -1008,7 +1093,9 @@ function renderPicker() {
   $('picker-questions').replaceChildren(...pickedUnit.list.map(q => {
     const done = submissions[q.id];
     const item = button(String(q.n), 'button outline pick-question' + (done ? ' done' : ''), () => goTo(q));
-    item.setAttribute('aria-label', '第 ' + q.n + ' 题' + (done ? '，已提交' : '，未提交'));
+    const starred = favorites.has(q.id);
+    if (starred) item.className += ' starred';
+    item.setAttribute('aria-label', '第 ' + q.n + ' 题' + (done ? '，已提交' : '，未提交') + (starred ? '，已收藏' : ''));
     if (q === current) item.setAttribute('aria-current', 'true');
     return item;
   }));
@@ -1018,7 +1105,7 @@ function openPicker(unit) {
   abortVoice();
   $('voice-status').textContent = voiceHelp;
   pickedUnit = unit;
-  renderPicker();
+  showFavorites(false);
   picker.showModal();
 }
 
@@ -1131,11 +1218,18 @@ answer.addEventListener('input', () => {
   saveDraft();
 });
 $('mic').addEventListener('click', toggleVoice);
+$('favorite').addEventListener('click', () => toggleFavorite(current.id));
+$('show-units').addEventListener('click', () => showFavorites(false));
+$('show-favorites').addEventListener('click', () => showFavorites(true));
+$('random-favorite').addEventListener('click', () => {
+  const pool = questions.filter(q => favorites.has(q.id) && (q !== current || favorites.size === 1));
+  if (pool.length) goTo(randomQuestion(pool), {practice: true});
+});
 $('open-picker').addEventListener('click', () => openPicker(current.unit));
 $('close-picker').addEventListener('click', () => picker.close());
 $('prev').addEventListener('click', () => {
   const previous = history.pop();
-  goTo(questions.find(q => q.id === previous), false);
+  goTo(questions.find(q => q.id === previous), {remember: false});
 });
 $('next').addEventListener('click', nextRandom);
 $('retry').addEventListener('click', () => {
@@ -1167,6 +1261,6 @@ $('answer-form').addEventListener('submit', event => {
 renderQuestion();
 persist();
 
-  </script>
+</script>
 </body>
 </html>
